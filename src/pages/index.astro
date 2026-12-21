@@ -26,7 +26,7 @@ const crates = [
   {
     name: 'core-ops',
     title: '纯 Rust SSH / SFTP 与一键发布',
-    desc: '基于 russh + russh-sftp 构建零外部依赖远程引擎，把本地开发和便宜 VPS 上线之间的最后一公里彻底打通。',
+    desc: '基于 russh + russh-sftp 构建零外部依赖远程引擎，把本地开发和自有服务器上线之间的最后一公里彻底打通。',
     pro: '多会话终端、双栏 SFTP、无侵入 /proc 与 Docker 实时监控探针',
     vibe: '配置一次发布配方，10 秒推送并重启；红字报错框选一键喂给 AI 修',
   },
@@ -40,7 +40,7 @@ const crates = [
   {
     name: 'core-bridge',
     title: '统一诊断上下文总线（核心灵魂）',
-    desc: '将 Git 合并冲突、HTTP 异常响应与远程 VPS 报错日志抽象为标准结构，一键路由进任意活跃 AI Agent。',
+    desc: '将 Git 合并冲突、HTTP 异常响应与远程服务器报错日志抽象为标准结构，一键路由进任意活跃 AI Agent。',
     pro: '强类型 DiagnosticContext 管道，可扩展自定义工具与 MCP 协议',
     vibe: '告别来回复制粘贴报错，真正跑通“写 → 测 → 发 → 修”闭环',
   },
@@ -86,7 +86,7 @@ const stages = [
     stage: 'Stage 0',
     status: '进行中',
     title: '个人技术中心 + Monorepo 六大 Rust Crate 骨架',
-    desc: '上线 riffwave.top 官网与 blog.riffwave.top 个人技术中心，打通 6C6G VPS 镜像与自动更新基座。',
+    desc: '上线 riffwave.top 官网与 blog.riffwave.top 个人技术中心，打通服务器部署与多仓独立管理基座。',
   },
   {
     stage: 'Stage 1 · v0.1',
@@ -98,7 +98,7 @@ const stages = [
     stage: 'Stage 2 · v0.2',
     status: '规划中',
     title: '纯 Rust SSH / SFTP 一键发布 + 实时监控与报错回传 AI',
-    desc: '打通从本地项目到 VPS 线上部署、日志流监控与红字报错一键触发 AI 自动修复的完整闭环。',
+    desc: '打通从本地项目到服务器线上部署、日志流监控与红字报错一键触发 AI 自动修复的完整闭环。',
   },
   {
     stage: 'Stage 3 · v0.3',
@@ -122,7 +122,7 @@ const stages = [
         </span>
         <h1>
           Riff with AI.<br />
-          <span class="gradient-text">一站式打通开发、测试与 VPS 上线。</span>
+          <span class="gradient-text">一站式打通开发、测试与服务器上线。</span>
         </h1>
         <p class="lead">
           不用在 VS Code、终端、Magpie、Git 客户端、Postman 和 FinalShell 之间来回切换。
@@ -215,10 +215,10 @@ Snapshot:  refs/riffwave/checkpoints/179783-auto ✓`}</pre>
 
         <div class="wb-panel" role="tabpanel" id="panel-ops" aria-labelledby="tab-ops" hidden>
           <div class="wb-pane">
-            <h3>core-ops · 6C6G VPS 一键发布 &amp; 探针</h3>
-            <pre>{`Host:   6c6g-prod (riffwave.top) via russh
+            <h3>core-ops · 服务器一键发布 &amp; 探针</h3>
+            <pre>{`Host:   prod-server (riffwave.top) via russh
 CPU:    14.2%  |  RAM: 1.18 / 6.00 GB  |  Disk: 28%
-Recipe: pnpm build:web -> sftp sync -> caddy reload [3.4s ✓]`}</pre>
+Recipe: pnpm build -> sftp sync -> nginx reload [3.4s ✓]`}</pre>
           </div>
           <div class="wb-pane">
             <h3>实时日志流 → core-bridge</h3>
@@ -226,7 +226,7 @@ Recipe: pnpm build:web -> sftp sync -> caddy reload [3.4s ✓]`}</pre>
            at crates/api/src/db.rs:84
 --------------------------------------------------
 [→ 一键交给当前 AI Agent 定位并修复 crates/api/src/db.rs]`}</pre>
-            <div class="wb-callout">无需在 VPS 装重型监控 Agent，纯 SSH 采样 + 日志直连 AI。</div>
+            <div class="wb-callout">无需在服务器装重型监控 Agent，纯 SSH 采样 + 日志直连 AI。</div>
           </div>
         </div>
 
