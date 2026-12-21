@@ -75,7 +75,7 @@ const ecosystem = [
     name: 'RiffWave Workbench（开源桌面端）',
     domain: 'github.com/imyasonly/riffwave',
     url: 'https://github.com/imyasonly/riffwave',
-    status: '开发中',
+    status: 'v0.1 内测版',
     tagline: 'Rust + Tauri v2 原生开发发布工作台',
     desc: '融合 AI Harness、Rebased 级 Git、高性能代码 Diff、API 调试与纯 Rust SSH/SFTP 发布监控的本地一体化工程利器。',
   },
@@ -84,27 +84,31 @@ const ecosystem = [
 const stages = [
   {
     stage: 'Stage 0',
-    status: '进行中',
+    status: '已上线',
+    statusTone: 'done',
     title: '个人技术中心 + Monorepo 六大 Rust Crate 骨架',
-    desc: '上线 riffwave.top 官网与 blog.riffwave.top 个人技术中心，打通服务器部署与多仓独立管理基座。',
+    desc: '已上线 riffwave.top 官网与 blog.riffwave.top 个人技术中心，打通服务器部署与多仓独立管理基座。',
   },
   {
     stage: 'Stage 1 · v0.1',
-    status: '即将开发',
-    title: 'AI Harness + Rebased 级 Git + Code/Diff 审阅',
-    desc: '首发可用桌面端：图形化调度 Claude Code / Codex / WorkBuddy，完整 Commit Graph、3-Way Merge 与 AI 防改炸快照。',
+    status: '已完成内测',
+    statusTone: 'beta',
+    title: '六大 Safe Rust 内核 + 50 项真实 IPC 桌面工作台',
+    desc: '6 大独立 Rust 内核（零 unsafe、73/73 自动化单测全过、0 Clippy 警告）与 50 项真实 Tauri v2 IPC 已全部落地，贯通 AI Studio、Code & Diff、Git Pro、API Lab 与 Deploy & Ops。',
   },
   {
     stage: 'Stage 2 · v0.2',
     status: '规划中',
-    title: '纯 Rust SSH / SFTP 一键发布 + 实时监控与报错回传 AI',
-    desc: '打通从本地项目到服务器线上部署、日志流监控与红字报错一键触发 AI 自动修复的完整闭环。',
+    statusTone: 'planned',
+    title: '跨平台安装包分发 + 交互式 PTY 终端与实时日志告警',
+    desc: '补齐 Windows / macOS / Linux 签名安装包与自动更新通道，升级全功能交互式 SSH 终端、SFTP 断点续传与线上日志异常自动触发修复。',
   },
   {
     stage: 'Stage 3 · v0.3',
     status: '规划中',
-    title: '内嵌轻量 API Lab + 性能压测与自动更新',
-    desc: '补齐 Git 友好的专业 HTTP / WebSocket 调试面板，根据代码改动自动生成接口校验，完成端到端工作台。',
+    statusTone: 'planned',
+    title: 'WebSocket/SSE 深度调试 + 性能压测与 MCP 扩展生态',
+    desc: '围绕 .riffwave 明文配置扩展团队协作复用、高并发接口压测、MCP 工具协议与更多多 Agent 并行编排能力。',
   },
 ];
 ---
@@ -320,7 +324,10 @@ Body: {"error":"missing JWT_SECRET env var"}`}</pre>
           <li class="roadmap-item">
             <span class="stage-pill">{item.stage}</span>
             <div>
-              <h3>{item.title} · {item.status}</h3>
+              <div class="roadmap-head">
+                <h3>{item.title}</h3>
+                <span class={`status-badge status-${item.statusTone}`}>{item.status}</span>
+              </div>
               <p>{item.desc}</p>
             </div>
           </li>
