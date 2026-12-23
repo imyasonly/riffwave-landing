@@ -650,6 +650,125 @@
     color: var(--accent-ok);
   }
 
+  .brand-icon {
+    border-radius: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  /* Screenshots showcase */
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .screenshot-card {
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+
+  .screenshot-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .screenshot-frame {
+    aspect-ratio: 16 / 10;
+    background-color: var(--bg-code);
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .screenshot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .screenshot-meta {
+    padding: 1.15rem 1.25rem 1.25rem;
+  }
+
+  .screenshot-meta h3 {
+    font-size: 1.02rem;
+    margin-block-end: 0.35rem;
+  }
+
+  .screenshot-meta p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  /* Icon theme gallery */
+  .icon-theme-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .icon-theme-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 1.25rem 0.75rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    text-align: center;
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+
+  .icon-theme-card.is-default {
+    border-color: color-mix(in srgb, #e4af46 60%, transparent);
+    background-color: color-mix(in srgb, #f4d06f 10%, var(--bg-surface));
+  }
+
+  .icon-theme-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .icon-theme-card img {
+    width: 64px;
+    height: 64px;
+    display: block;
+    border-radius: 14px;
+  }
+
+  .icon-theme-card strong {
+    font-size: 0.92rem;
+    font-weight: 650;
+  }
+
+  .icon-theme-card span {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 56rem) {
+    .screenshot-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .icon-theme-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   /* Roadmap */
   .roadmap {
     display: grid;

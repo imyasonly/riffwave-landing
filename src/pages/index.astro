@@ -4,45 +4,79 @@ import Layout from '../layouts/Layout.astro';
 const crates = [
   {
     name: 'core-harness',
-    title: 'AI Harness & 多 Agent 编排',
-    desc: '内嵌轻量 Magpie 风格本地协议网关（OpenAI / Anthropic / Gemini 互转与自定义供应商），通过 PTY/SDK 统一驱动 Claude Code、Codex 与 WorkBuddy。',
-    pro: '多供应商故障转移、Token 成本统计、Git Worktree 并发隔离',
-    vibe: '自动识别本机已装 CLI，图形化填一次 Key 即可对话写代码',
+    title: 'Native Agent · 智能护盾 · 多 CLI 编排',
+    desc: '内置 Native Agent 读写改执行循环、ACP 协议与 MCP / Skills / Connectors 插件体系；内嵌本地协议网关，统一驱动 Claude Code、Codex 与 WorkBuddy。',
+    highlight: 'Key 级 FNV-1a 指纹熔断冷却、401/402/429 错误分类与跨 SSE 可逆隐私脱敏（{{RW_SECRET_*}}），支持 AI 一键生成启动脚本。',
   },
   {
     name: 'core-git',
-    title: 'Rebased 级专业 Git 引擎',
-    desc: '只读扫描与百万行 Graph 走纯 Rust gix，写操作兼容本机 git SSH/GPG/Hooks，兼顾毫秒响应与零兼容坑。',
-    pro: 'Commit Graph 拓扑图、三方可视化冲突合并、Interactive Rebase、Changelist',
-    vibe: 'AI 动手前自动打隐藏快照（Shadow Checkpoint），改炸一键无损读档',
+    title: 'Rebased + Winc 级 Git 工作台',
+    desc: '左侧合并分支/引用与提交图谱，右侧左右分栏 Diff 为绝对主视图，兼容本机 SSH/GPG/Hooks 并守住 Option Injection 安全防线。',
+    highlight: '差异上下箭头跳转与块级替换/应用、3-Way 冲突合并、交互式变基、Worktree 隔离与零污染 Shadow Checkpoints。',
   },
   {
     name: 'core-code',
-    title: '高性能代码与 Diff 审阅',
-    desc: '基于 ignore + tree-sitter + 大文件流式分片，拒绝打开重型 IDE，聚焦清晰查看项目结构与 AI 改动细节。',
-    pro: '超大日志/文件流式窗口预览、词级精确 Diff、全仓正则跳转',
-    vibe: '按 AI 对话轮次分组展示改动卡片，逐文件一键接受或撤回',
+    title: 'Monaco 一体化编辑与 10MB+ 大文件索引',
+    desc: '文件树与全文搜索合一、阅读器与编辑器统一，集成 Monaco 编辑器、富预览、符号解析与 Quick Open，告别在多软件间切来切去。',
+    highlight: '100% Safe Rust 64KB 分块索引无 mmap 崩溃风险，默认 IDEA 风格可自定义快捷键，支持系统右键打开 141 种文件格式。',
   },
   {
     name: 'core-ops',
     title: '纯 Rust SSH / SFTP 与一键发布',
-    desc: '基于 russh + russh-sftp 构建零外部依赖远程引擎，把本地开发和自有服务器上线之间的最后一公里彻底打通。',
-    pro: '多会话终端、双栏 SFTP、无侵入 /proc 与 Docker 实时监控探针',
-    vibe: '配置一次发布配方，10 秒推送并重启；红字报错框选一键喂给 AI 修',
+    desc: '基于 russh + russh-sftp 构建零 OpenSSL 外部依赖远程引擎，把本地开发和自有服务器上线之间的最后一公里彻底打通。',
+    highlight: '无侵入 /proc 与 Docker 实时监控探针、双栏 SFTP、发布配方一键部署与危险路径守卫，报错日志直连 AI。',
   },
   {
     name: 'core-http',
     title: 'Git 友好的本地 API 调试器',
     desc: '原生 reqwest / WebSocket 发包无跨域限制，告别 1GB 内存且强制云登录的臃肿调试客户端。',
-    pro: 'REST / GraphQL / SSE / WS、环境变量、明文 TOML 随仓库版本化',
-    vibe: '根据当前 Git Diff 自动生成测试请求，返回 500 一键回传 AI 排查',
+    highlight: '明文 .riffwave/api/*.toml 集合随仓库版本化，支持多框架路由自动发现、环境变量插值与 500 响应一键回传 AI。',
   },
   {
     name: 'core-bridge',
     title: '统一诊断上下文总线（核心灵魂）',
-    desc: '将 Git 合并冲突、HTTP 异常响应与远程服务器报错日志抽象为标准结构，一键路由进任意活跃 AI Agent。',
-    pro: '强类型 DiagnosticContext 管道，可扩展自定义工具与 MCP 协议',
-    vibe: '告别来回复制粘贴报错，真正跑通“写 → 测 → 发 → 修”闭环',
+    desc: '将 Git 合并冲突、HTTP 异常响应与远程服务器报错日志抽象为强类型 DiagnosticContext，一键路由进活跃 AI Agent。',
+    highlight: '彻底告别在四五个窗口间来回复制粘贴报错，真正跑通“写 → 测 → 发 → 修”一体化闭环。',
+  },
+];
+
+const iconThemes = [
+  { id: 'blonde', name: 'Blonde', label: '浅金奶黄（默认）' },
+  { id: 'cobalt', name: 'Cobalt', label: '钴蓝' },
+  { id: 'cream', name: 'Cream', label: '奶油' },
+  { id: 'obsidian', name: 'Obsidian', label: '曜石' },
+  { id: 'sage', name: 'Sage', label: '鼠尾草' },
+  { id: 'sakura', name: 'Sakura', label: '樱粉' },
+];
+
+const screenshots = [
+  {
+    id: 'ai-studio',
+    title: 'AI Studio · Native Agent 与智能护盾',
+    desc: '内置工具调用执行流、ACP 多 Agent 切换、插件/连接器与可逆隐私脱敏护盾，AI 动手前自动打安全快照。',
+    src: '/images/v02/ai-studio.png',
+    alt: 'RiffWave AI Studio 最新界面截图',
+  },
+  {
+    id: 'code-diff',
+    title: 'Code & Diff · Monaco 读写一体与大文件预览',
+    desc: '合并文件树与全文搜索，支持状态记忆、Quick Open、富预览与 IDEA 风格自定义快捷键，Rust 驱动大文件毫秒级浏览。',
+    src: '/images/v02/code-diff.png',
+    alt: 'RiffWave Code & Diff 最新界面截图',
+  },
+  {
+    id: 'git-pro',
+    title: 'Git Pro · 分支图谱与分栏 Diff',
+    desc: '结合 Rebased 与 Winc 优点：左侧分支与提交历史联动右侧左右分栏 Diff，自带差异上下跳转、块替换与工作区直改提交。',
+    src: '/images/v02/git-pro.png',
+    alt: 'RiffWave Git Pro 最新界面截图',
+  },
+  {
+    id: 'deploy-ops',
+    title: 'Deploy & Ops · 纯 Rust SSH 监控与发布',
+    desc: '零外部 OpenSSL 依赖，无侵入采集 CPU/内存/磁盘与 Docker 状态，双栏 SFTP 与发布配方一键上线。',
+    src: '/images/v02/deploy-ops.png',
+    alt: 'RiffWave Deploy & Ops 最新界面截图',
   },
 ];
 
@@ -69,15 +103,15 @@ const ecosystem = [
     url: 'https://blog.riffwave.top',
     status: '连载中',
     tagline: 'Build in Public 工程笔记',
-    desc: '公开记录 RiffWave 桌面工作台从第 0 行代码开始的 Rust 架构设计、Git/SSH 底层工程实战与独立产品打磨思考。',
+    desc: '持续更新 RiffWave 桌面工作台的 Rust 架构设计、DSH/Winc/Rebased 重构实录、安全护盾与 Windows/macOS 系统级工程笔记。',
   },
   {
     name: 'RiffWave Workbench（开源桌面端）',
     domain: 'github.com/imyasonly/riffwave',
     url: 'https://github.com/imyasonly/riffwave',
-    status: 'v0.1 内测版',
+    status: '持续迭代中',
     tagline: 'Rust + Tauri v2 原生开发发布工作台',
-    desc: '融合 AI Harness、Rebased 级 Git、高性能代码 Diff、API 调试与纯 Rust SSH/SFTP 发布监控的本地一体化工程利器。',
+    desc: '融合 Native Agent + 智能护盾、Monaco 代码工作台、Rebased+Winc 级 Git、API 调试、纯 Rust SSH/SFTP 与右键 141 种格式打开。',
   },
 ];
 
@@ -86,55 +120,55 @@ const stages = [
     stage: 'Stage 0',
     status: '已上线',
     statusTone: 'done',
-    title: '个人技术中心 + Monorepo 六大 Rust Crate 骨架',
-    desc: '已上线 riffwave.top 官网与 blog.riffwave.top 个人技术中心，打通服务器部署与多仓独立管理基座。',
+    title: '个人技术中心 + 六大 Safe Rust Workspace 骨架',
+    desc: '已上线 riffwave.top 官网与 blog.riffwave.top 个人技术中心，打通多仓独立管理基座。',
   },
   {
     stage: 'Stage 1 · v0.1',
-    status: '已完成内测',
-    statusTone: 'beta',
+    status: '已完成',
+    statusTone: 'done',
     title: '六大 Safe Rust 内核 + 50 项真实 IPC 桌面工作台',
-    desc: '6 大独立 Rust 内核（零 unsafe、73/73 自动化单测全过、0 Clippy 警告）与 50 项真实 Tauri v2 IPC 已全部落地，贯通 AI Studio、Code & Diff、Git Pro、API Lab 与 Deploy & Ops。',
+    desc: '6 大独立 Rust 内核（零 unsafe、73/73 自动化单测全过、0 Clippy 警告）与 50 项真实 Tauri v2 IPC 全部落地。',
   },
   {
-    stage: 'Stage 2 · v0.2',
-    status: '规划中',
-    statusTone: 'planned',
-    title: '跨平台安装包分发 + 交互式 PTY 终端与实时日志告警',
-    desc: '补齐 Windows / macOS / Linux 签名安装包与自动更新通道，升级全功能交互式 SSH 终端、SFTP 断点续传与线上日志异常自动触发修复。',
+    stage: 'Stage 2 · 12/22-23',
+    status: '已推送 main',
+    statusTone: 'beta',
+    title: 'Native Agent / 智能护盾 / Monaco / 新 Git 布局 / 奶黄新品牌 / 右键关联',
+    desc: '对标 DSH、Winc 与 Rebased 完成全面重构：新增 ACP、MCP/Skills 插件、Key 级熔断与跨 SSE 可逆脱敏、6 套自定义图标、141 种格式单源化右键关联（Commit da1d935）。',
   },
   {
-    stage: 'Stage 3 · v0.3',
+    stage: 'Stage 3 · 规划中',
     status: '规划中',
     statusTone: 'planned',
-    title: 'WebSocket/SSE 深度调试 + 性能压测与 MCP 扩展生态',
-    desc: '围绕 .riffwave 明文配置扩展团队协作复用、高并发接口压测、MCP 工具协议与更多多 Agent 并行编排能力。',
+    title: '签名安装包自动更新 + MCP 生态与多 Agent 协作',
+    desc: '补齐 Windows / macOS / Linux 自动化签名发布与更新通道，继续深化团队配方复用与多 Agent 并行编排。',
   },
 ];
 ---
 
 <Layout
-  title="RiffWave — 面向 Vibe Coder 与现代开发者的原生 Rust 开发发布工作台"
-  description="基于 Tauri v2 与六大独立 Rust Core 构建：融合 AI Harness（Claude Code / Codex / WorkBuddy）、Rebased 级 Git、API 调试与 SSH/SFTP 一键发布监控闭环。"
+  title="RiffWave — 面向现代开发者与 Vibe Coder 的原生 Rust 开发发布工作台"
+  description="基于 Tauri v2 与六大独立 Safe Rust Core 构建：融合 Native Agent 与智能护盾、Monaco 一体化代码编辑、Rebased+Winc 级 Git、API 调试、纯 Rust SSH/SFTP 与 141 种格式右键打开。"
 >
   <section class="hero">
     <div class="container">
       <div class="hero-copy">
         <span class="eyebrow">
           <span class="dot-live" aria-hidden="true"></span>
-          Build in Public · 架构已定型，持续连载中
+          Build in Public · 2026-12-23 重大重构已推送 main
         </span>
         <h1>
           Riff with AI.<br />
           <span class="gradient-text">一站式打通开发、测试与服务器上线。</span>
         </h1>
         <p class="lead">
-          不用在 VS Code、终端、Magpie、Git 客户端、Postman 和 FinalShell 之间来回切换。
-          RiffWave 用 <strong>Rust + Tauri v2</strong> 将专业级工程内核与 Vibe Coder 友好工作流合二为一。
+          不用在 VS Code、终端、本地代理、Git 客户端、Postman 和 SSH 工具之间来回切换。
+          RiffWave 用 <strong>Rust + Tauri v2</strong> 将 Native Agent 智能护盾、Monaco 编辑、Rebased+Winc 级 Git 与纯 Rust 运维闭环合二为一。
         </p>
         <div class="hero-actions">
-          <a href="https://blog.riffwave.top" class="btn btn-primary">阅读架构与开发连载</a>
-          <a href="#modules" class="btn">查看六大 Rust 内核</a>
+          <a href="https://blog.riffwave.top" class="btn btn-primary">阅读最新开发实录</a>
+          <a href="#screenshots" class="btn">查看最新界面</a>
           <a href="https://github.com/imyasonly/riffwave" class="btn" rel="noopener noreferrer">GitHub 仓库</a>
         </div>
       </div>
@@ -142,30 +176,33 @@ const stages = [
       <ul class="metrics-strip" role="list">
         <li class="metric-card">
           <strong>6 Crates</strong>
-          <span>完全解耦的纯 Rust 核心工作区</span>
+          <span>完全解耦的 Safe Rust 核心（0 unsafe）</span>
         </li>
         <li class="metric-card">
-          <strong>~15 MB</strong>
-          <span>Tauri v2 原生安装包体积目标</span>
+          <strong>141 Formats</strong>
+          <span>单源化右键关联打开（editor / viewer）</span>
         </li>
         <li class="metric-card">
-          <strong>Vibe / Pro</strong>
-          <span>双层渐进交互：新手顺手、老手尽兴</span>
+          <strong>Guard Shield</strong>
+          <span>Key 级熔断与跨 SSE 可逆隐私脱敏</span>
         </li>
         <li class="metric-card">
-          <strong>1-Click Loop</strong>
-          <span>线上日志 &amp; 接口报错一键喂给 AI 修复</span>
+          <strong>6 Icon Themes</strong>
+          <span>全新浅金奶黄 Blonde 等可自定义图标</span>
         </li>
       </ul>
 
-      <div class="workbench" aria-label="RiffWave 桌面工作台交互预览">
+      <div class="workbench" aria-label="RiffWave 桌面工作台核心能力预览">
         <div class="workbench-bar">
           <div class="window-dots" aria-hidden="true">
             <span></span><span></span><span></span>
           </div>
           <div class="workbench-tabs" role="tablist" aria-label="工作区模块预览">
             <button type="button" class="wb-tab" role="tab" id="tab-harness" aria-selected="true" aria-controls="panel-harness">
-              AI Harness
+              AI Studio
+            </button>
+            <button type="button" class="wb-tab" role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" tabindex="-1">
+              Code &amp; Diff
             </button>
             <button type="button" class="wb-tab" role="tab" id="tab-git" aria-selected="false" aria-controls="panel-git" tabindex="-1">
               Git Pro
@@ -173,93 +210,140 @@ const stages = [
             <button type="button" class="wb-tab" role="tab" id="tab-ops" aria-selected="false" aria-controls="panel-ops" tabindex="-1">
               Deploy &amp; Ops
             </button>
-            <button type="button" class="wb-tab" role="tab" id="tab-http" aria-selected="false" aria-controls="panel-http" tabindex="-1">
-              API Lab
-            </button>
           </div>
-          <span class="wb-badge">Mode: Vibe + Pro</span>
+          <span class="wb-badge">Unified Workbench · Commit da1d935</span>
         </div>
 
         <div class="wb-panel" role="tabpanel" id="panel-harness" aria-labelledby="tab-harness">
           <div class="wb-pane">
-            <h3>core-harness · Local Gateway (127.0.0.1:17425)</h3>
-            <pre>{`Provider:  Custom Anthropic/OpenAI Router [Healthy · 142ms]
-Agent CLI: claude-code | codex | codebuddy (WorkBuddy)
-Isolation: git worktree -> .riffwave/wt/feat-auth
-Snapshot:  refs/riffwave/checkpoints/179783-auto ✓`}</pre>
+            <h3>core-harness · Native Agent + ACP + Guard</h3>
+            <pre>{`Agents:    Native Agent | Claude Code | Codex | WorkBuddy
+Plugins:   MCP Servers · Connectors · Skills · Launch Scripts
+Health:    FNV-1a Key Circuit Breaker (401/402/429/5xx)
+Privacy:   SecretRedactor <-> StreamRestorer ({{RW_SECRET_*}})`}</pre>
           </div>
           <div class="wb-pane">
-            <h3>AI 对话执行流</h3>
-            <pre>{`> 帮我给登录接口加上速率限制，并补充单测
-[✓] 自动创建 Shadow Checkpoint (可一键回滚)
-[✓] 修改 crates/api/src/auth.rs (+38 / -4)
-[✓] 修改 crates/api/tests/auth_limit.rs (+52)`}</pre>
-            <div class="wb-callout">不污染 Git 历史，随时一键时光倒流至改代码前状态。</div>
+            <h3>安全护盾与工具调用流</h3>
+            <pre>{`> 帮我检查并修复登录接口超时，顺便生成启动脚本
+[✓] 自动创建 Shadow Checkpoint (无损回滚)
+[✓] 脱敏本地私钥与 DB 连接串 (流式自动还原)
+[✓] 调用 edit_file / run_command / launch_scripts`}</pre>
+            <div class="wb-callout">默认无多余预置线路，用户显式配置，零明文回传前端。</div>
+          </div>
+        </div>
+
+        <div class="wb-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
+          <div class="wb-pane">
+            <h3>core-code · Monaco 一体化 &amp; 141 种格式</h3>
+            <pre>{`Editor:    Monaco Code & Diff + Rich Preview Pane
+Search:    Tree + Find in Files 合并（含折叠记忆）
+Keymap:    IDEA 默认键位，全面支持自定义快捷键
+Large:     64KB 分块索引（无 mmap，10MB+ 毫秒打开）`}</pre>
+          </div>
+          <div class="wb-pane">
+            <h3>系统级右键打开关联</h3>
+            <pre>{`Manifest:  src-tauri/open-with-extensions.json (141)
+Windows:   nsis-hooks.nsh 自动同步注册/卸载宏
+macOS:     tauri.macos.conf.json fileAssociations
+Check:     pnpm check:extensions 漂移校验单测 ✓`}</pre>
+            <div class="wb-callout">右键任意 .log / .sql / .json / 源码文件，确认弹窗直接打开。</div>
           </div>
         </div>
 
         <div class="wb-panel" role="tabpanel" id="panel-git" aria-labelledby="tab-git" hidden>
           <div class="wb-pane">
-            <h3>core-git · Rebased 级提交图 &amp; 变基</h3>
-            <pre>{`* 9f2a1c (HEAD -> main) feat(ops): stream docker logs via russh
-* 4c8e0b refactor(git): switch commit graph scan to gix
-| * 7a11d0 (wt/api-lab) feat(http): parse .riffwave/api/*.toml
-|/
-* 1b02f9 chore: init 6-crate rust workspace`}</pre>
+            <h3>core-git · Winc + Rebased 融合布局</h3>
+            <pre>{`TopBar:    分支 / 引用快速切换与筛选
+Left:      分支树 + 提交历史 + 未提交文件直达
+Right:     左右分栏 Diff 为绝对主视图
+Actions:   [↑/↓ 跳转差异]  [←/→ 块级替换采纳]`}</pre>
           </div>
           <div class="wb-pane">
-            <h3>3-Way Merge + AI 冲突助手</h3>
-            <pre>{`Conflict: crates/core-harness/src/router.rs (L42-L58)
-[Ours]   timeout_ms: 15_000, retry: 2
-[Theirs] timeout_ms: 30_000, fallback: true
-[AI建议] 保留 30s 超时并合并 fallback 故障转移逻辑`}</pre>
-            <div class="wb-callout">支持 Hunk/行级 Stage、Changelist 与拖拽式 Interactive Rebase。</div>
+            <h3>高阶能力 &amp; 零污染快照</h3>
+            <pre>{`Merge:     3-Way 冲突合并 + AI 助手一键解释
+Rebase:    Interactive Rebase + Worktree 并发隔离
+Shadow:    refs/riffwave/checkpoints/* 不污染 HEAD
+Security:  validate_git_arg 全入口拦截 Option Injection`}</pre>
+            <div class="wb-callout">术语大幅瘦身，老手高效、Vibe Coder 一眼看懂。</div>
           </div>
         </div>
 
         <div class="wb-panel" role="tabpanel" id="panel-ops" aria-labelledby="tab-ops" hidden>
           <div class="wb-pane">
-            <h3>core-ops · 服务器一键发布 &amp; 探针</h3>
-            <pre>{`Host:   prod-server (riffwave.top) via russh
-CPU:    14.2%  |  RAM: 1.18 / 6.00 GB  |  Disk: 28%
-Recipe: pnpm build -> sftp sync -> nginx reload [3.4s ✓]`}</pre>
+            <h3>core-ops · 纯 Rust SSH / SFTP &amp; API Lab</h3>
+            <pre>{`Host:   prod-server via russh (零 OpenSSL 依赖)
+Probe:  /proc + Docker 实时监控（无侵入采集）
+SFTP:   双栏传输 + 危险路径守卫
+API:    .riffwave/api/*.toml 随 Git 版本化`}</pre>
           </div>
           <div class="wb-pane">
-            <h3>实时日志流 → core-bridge</h3>
+            <h3>异常诊断直通 AI Studio</h3>
             <pre>{`[15:18:04] ERR api-server: sqlx pool timeout (max=5)
            at crates/api/src/db.rs:84
 --------------------------------------------------
-[→ 一键交给当前 AI Agent 定位并修复 crates/api/src/db.rs]`}</pre>
-            <div class="wb-callout">无需在服务器装重型监控 Agent，纯 SSH 采样 + 日志直连 AI。</div>
-          </div>
-        </div>
-
-        <div class="wb-panel" role="tabpanel" id="panel-http" aria-labelledby="tab-http" hidden>
-          <div class="wb-pane">
-            <h3>core-http · 明文 Git 集合 (.riffwave/api/auth.toml)</h3>
-            <pre>{`POST https://api.riffwave.top/v1/auth/login
-Env: production  |  Latency: 48ms  |  Status: 500 ERR
-Body: {"error":"missing JWT_SECRET env var"}`}</pre>
-          </div>
-          <div class="wb-pane">
-            <h3>与代码改动联动测试</h3>
-            <pre>{`[✓] 从最新 Git Diff 自动识别 2 个新增接口
-[!] 检测到 500 响应 -> 已打包 DiagnosticContext
-[→ 一键交回 Claude Code / Codex 修复配置校验]`}</pre>
-            <div class="wb-callout">Rust 原生 reqwest 直发无跨域，集合文件直接进 Git 同步。</div>
+[→ 打包 DiagnosticContext 一键交回 AI 定位修复]`}</pre>
+            <div class="wb-callout">无需在服务器装后台 Agent，日志与 HTTP 500 一键回传 AI。</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <section id="screenshots" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Live Workbench · 最新实机界面</span>
+        <h2>全新视觉秩序，一体化沉浸式工程体验</h2>
+        <p>
+          告别眼花缭乱的面板堆砌与割裂的双模式开关，重新梳理字阶、留白、对比度与动效，直达日常高频操作。
+        </p>
+      </div>
+
+      <ul class="screenshot-grid" role="list">
+        {screenshots.map((shot) => (
+          <li class="screenshot-card">
+            <div class="screenshot-frame">
+              <img src={shot.src} alt={shot.alt} loading="lazy" />
+            </div>
+            <div class="screenshot-meta">
+              <h3>{shot.title}</h3>
+              <p>{shot.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="brand" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Brand Refresh · 6 Custom App Icons</span>
+        <h2>全新浅金奶黄主图标，附带 6 套可自定义主题</h2>
+        <p>
+          超椭圆丝滑连续倒圆角与节奏波形柱设计，默认 Blonde 浅金奶黄，可在桌面端设置中心随心切换其余 5 套配色。
+        </p>
+      </div>
+
+      <ul class="icon-theme-strip" role="list">
+        {iconThemes.map((icon) => (
+          <li class={`icon-theme-card ${icon.id === 'blonde' ? 'is-default' : ''}`}>
+            <img src={`/icons/${icon.id}.svg`} width="64" height="64" alt={`${icon.name} 图标预览`} loading="lazy" />
+            <strong>{icon.name}</strong>
+            <span>{icon.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section id="modules" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Architecture · 6 Decoupled Rust Crates</span>
-        <h2>专业级内核，却对非重度开发者极其友好</h2>
+        <span class="eyebrow">Architecture · 6 Decoupled Safe Rust Crates</span>
+        <h2>专业级内核，清爽统一的一体化体验</h2>
         <p>
-          所有重活全部沉淀为可独立编译、可单测的 Rust Workspace 模块；前端采用渐进式披露设计，默认清爽顺手，随时展开全部专业控制项。
+          所有重活沉淀为可独立编译、可单测的纯 Safe Rust Workspace 模块，取消割裂的双模式开关，把复杂留给内核、把顺手留给用户。
         </p>
       </div>
 
@@ -270,8 +354,7 @@ Body: {"error":"missing JWT_SECRET env var"}`}</pre>
             <h3>{item.title}</h3>
             <p>{item.desc}</p>
             <div class="dual-list">
-              <span><strong>Pro 标准：</strong>{item.pro}</span>
-              <span><strong>Vibe 体验：</strong>{item.vibe}</span>
+              <span><strong>核心亮点：</strong>{item.highlight}</span>
             </div>
           </li>
         ))}
@@ -340,9 +423,9 @@ Body: {"error":"missing JWT_SECRET env var"}`}</pre>
     <div class="container">
       <div class="cta-box">
         <div>
-          <h2>跟随 RiffWave 从第 0 行代码开始构建</h2>
+          <h2>跟随 RiffWave 持续迭代的每一步</h2>
           <p>
-            我在 <strong>blog.riffwave.top</strong> 持续记录用 Rust + Tauri v2 重构现代开发工作台的每一步架构决策、性能实测与开源进展。
+            我在 <strong>blog.riffwave.top</strong> 持续更新 12-22 与 12-23 等每日开发实录、Rust 底层踩坑与开源进展。
           </p>
         </div>
         <div class="hero-actions">
