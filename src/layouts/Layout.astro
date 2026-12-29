@@ -10,16 +10,21 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-rw-theme="obsidian">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <script is:inline>
       try {
-        const stored = localStorage.getItem('color-scheme');
-        if (stored === 'light' || stored === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = stored;
+        const savedTheme = localStorage.getItem('rw-site-theme');
+        const allowed = ['obsidian', 'paper', 'porcelain', 'terminal'];
+        const chosen = allowed.includes(savedTheme) ? savedTheme : 'obsidian';
+        document.documentElement.setAttribute('data-rw-theme', chosen);
+        document.querySelector('meta[name="color-scheme"]').content =
+          chosen === 'paper' || chosen === 'porcelain' ? 'light' : 'dark';
+        if (localStorage.getItem('rw-site-motion') === 'paused') {
+          document.documentElement.setAttribute('data-motion', 'paused');
         }
       } catch {}
     </script>
@@ -30,40 +35,41 @@ const { title, description } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <header class="site-header">
       <a href="#main-content" class="skip-link visually-hidden">跳转到正文内容</a>
-      <div class="container header-inner">
+      <div class="header-shell" id="header-shell">
         <a href="/" class="brand">
-          <img src="/riffwave-icon.png" width="28" height="28" alt="" class="brand-icon" aria-hidden="true" />
+          <img id="nav-brand-icon" src="/icons/blonde.png" width="28" height="28" alt="" class="brand-icon" aria-hidden="true" />
           <span>RiffWave</span>
-          <span class="brand-tag">Rust + Tauri v2</span>
+          <span class="brand-pill">v0.2.0</span>
         </a>
 
         <nav class="primary-nav" aria-label="主导航">
-          <ul>
+          <ul class="nav-links">
+            <li><a href="#architecture">核心架构</a></li>
+            <li><a href="#screenshots">实机界面</a></li>
             <li><a href="#download">立即下载</a></li>
-            <li><a href="#modules">核心模块</a></li>
-            <li><a href="#ecosystem">生态矩阵</a></li>
-            <li><a href="#roadmap">开源路线</a></li>
+            <li><a href="#roadmap">路线图</a></li>
             <li><a href="https://blog.riffwave.top">技术博客</a></li>
             <li><a href="https://github.com/imyasonly/riffwave" rel="noopener noreferrer">GitHub</a></li>
           </ul>
-          <button type="button" class="theme-toggle" id="theme-toggle">
-            <span class="icon-to-dark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-              <span class="visually-hidden">切换为深色主题</span>
-            </span>
-            <span class="icon-to-light">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="5" />
-                <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-              </svg>
-              <span class="visually-hidden">切换为浅色主题</span>
-            </span>
-          </button>
         </nav>
+
+        <div class="header-tools">
+          <button type="button" class="cmdk-trigger" id="cmdk-open" aria-label="打开站内命令面板">
+            <span>命令</span>
+            <kbd>⌘K</kbd>
+          </button>
+
+          <div class="theme-dots" role="group" aria-label="切换页面主题">
+            <button type="button" class="theme-dot" data-set-theme="obsidian" title="玄曜石墨 (Obsidian)" aria-label="玄曜石墨主题" aria-pressed="true"></button>
+            <button type="button" class="theme-dot" data-set-theme="paper" title="暖纸编辑 (Paper)" aria-label="暖纸编辑主题" aria-pressed="false"></button>
+            <button type="button" class="theme-dot" data-set-theme="porcelain" title="精密白瓷 (Porcelain)" aria-label="精密白瓷主题" aria-pressed="false"></button>
+            <button type="button" class="theme-dot" data-set-theme="terminal" title="战术终端 (Terminal)" aria-label="战术终端主题" aria-pressed="false"></button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -75,6 +81,9 @@ const { title, description } = Astro.props;
       <div class="container footer-inner">
         <p>© 2026 RiffWave · Open Source under GPL-3.0-or-later · Rust &amp; Tauri v2</p>
         <ul class="footer-links" role="list">
+          <li>
+            <button type="button" class="btn-motion-toggle" id="motion-toggle">暂停背景动效</button>
+          </li>
           <li><a href="https://studio.riffwave.top" rel="noopener noreferrer">即浪工坊 Studio</a></li>
           <li><a href="https://rock.riffwave.top" rel="noopener noreferrer">摇滚档案库 Rock</a></li>
           <li><a href="https://blog.riffwave.top">技术博客 Blog</a></li>
@@ -83,43 +92,287 @@ const { title, description } = Astro.props;
       </div>
     </footer>
 
-    <script>
-      const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-      const toggle = document.getElementById('theme-toggle');
-      const media = window.matchMedia('(prefers-color-scheme: dark)');
+    <!-- Native Top-Layer Command Palette Dialog -->
+    <dialog id="cmdk-dialog" class="rw-dialog" aria-label="站内快捷命令面板">
+      <div class="cmdk-head">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input id="cmdk-input" type="text" placeholder="搜索跳转、切换主题、切换图标或复制校验…" autocomplete="off" />
+        <button type="button" class="copy-hash-btn" id="cmdk-close">Esc</button>
+      </div>
+      <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="命令结果"></ul>
+      <div class="cmdk-foot">
+        <span>↑↓ 选择 · Enter 执行</span>
+        <span>GPL-3.0-or-later · RiffWave v0.2.0</span>
+      </div>
+    </dialog>
 
-      const readStored = (): string | null => {
-        try {
-          const val = localStorage.getItem('color-scheme');
-          return val === 'light' || val === 'dark' ? val : null;
-        } catch {
-          return null;
+    <!-- Native Top-Layer Screenshot Lightbox Dialog -->
+    <dialog id="lightbox-dialog" class="rw-dialog is-lightbox" aria-label="界面截图高清预览">
+      <div class="lightbox-inner">
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <div class="lightbox-bar">
+          <div>
+            <strong id="lightbox-title"></strong>
+            <p id="lightbox-desc" style="font-size: 0.84rem; color: #94a3b8; margin-top: 2px;"></p>
+          </div>
+          <div class="lightbox-actions">
+            <button type="button" class="diff-btn" id="lightbox-prev" aria-label="上一张截图">← 上一张</button>
+            <button type="button" class="diff-btn" id="lightbox-next" aria-label="下一张截图">下一张 →</button>
+            <button type="button" class="diff-btn" id="lightbox-close" aria-label="关闭预览">关闭 Esc</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      // 1. Reliable display-transition feature detection & top-layer close helper (Modern Web Guidance)
+      let supportsDisplayTransition: boolean | undefined;
+      function canTransitionDisplay(): boolean {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+          return false;
+        }
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+
+      function supportsTopLayerExit(): boolean {
+        return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+      }
+
+      async function closeTopLayer(dialog: HTMLDialogElement) {
+        if (!dialog.open) return;
+        if (!supportsTopLayerExit()) {
+          dialog.setAttribute('data-closing', '');
+          const animations = dialog.getAnimations({ subtree: true });
+          if (animations.length > 0) {
+            await Promise.race([
+              Promise.allSettled(animations.map((a) => a.finished)),
+              new Promise((r) => setTimeout(r, 400)),
+            ]);
+          }
+          if (!dialog.hasAttribute('data-closing')) return;
+          dialog.removeAttribute('data-closing');
+        }
+        dialog.close();
+      }
+
+      // Wire closeTopLayer globally for page components
+      (window as any).__rwCloseDialog = closeTopLayer;
+
+      // 2. 4-Theme Live Switcher with View Transitions
+      const themeDots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-set-theme]'));
+      const metaScheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+
+      function syncThemeDots(theme: string) {
+        themeDots.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.setTheme === theme));
+        });
+      }
+
+      function setSiteTheme(theme: string) {
+        const apply = () => {
+          document.documentElement.setAttribute('data-rw-theme', theme);
+          if (metaScheme) {
+            metaScheme.content = theme === 'paper' || theme === 'porcelain' ? 'light' : 'dark';
+          }
+          syncThemeDots(theme);
+          try {
+            localStorage.setItem('rw-site-theme', theme);
+          } catch {}
+          window.dispatchEvent(new CustomEvent('rw-theme-change', { detail: { theme } }));
+        };
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (document.startViewTransition && !reduce) {
+          document.startViewTransition(apply);
+        } else {
+          apply();
+        }
+      }
+
+      (window as any).__rwSetTheme = setSiteTheme;
+      syncThemeDots(document.documentElement.getAttribute('data-rw-theme') || 'obsidian');
+      themeDots.forEach((btn) => {
+        btn.addEventListener('click', () => setSiteTheme(btn.dataset.setTheme || 'obsidian'));
+      });
+
+      // 3. Global WCAG 2.2.2 Motion Pause/Play Control (label toggles, no aria-pressed)
+      const motionBtn = document.getElementById('motion-toggle');
+      function syncMotionLabel() {
+        const paused = document.documentElement.getAttribute('data-motion') === 'paused';
+        if (motionBtn) motionBtn.textContent = paused ? '恢复背景动效' : '暂停背景动效';
+      }
+      syncMotionLabel();
+      motionBtn?.addEventListener('click', () => {
+        const paused = document.documentElement.getAttribute('data-motion') === 'paused';
+        if (paused) {
+          document.documentElement.removeAttribute('data-motion');
+          try { localStorage.removeItem('rw-site-motion'); } catch {}
+        } else {
+          document.documentElement.setAttribute('data-motion', 'paused');
+          try { localStorage.setItem('rw-site-motion', 'paused'); } catch {}
+        }
+        syncMotionLabel();
+        window.dispatchEvent(new CustomEvent('rw-motion-change'));
+      });
+
+      // 4. Shrinking Header & Scroll Progress Fallback
+      const headerShell = document.getElementById('header-shell');
+      const progressBar = document.getElementById('scroll-progress');
+      const nativeScrollAnim = CSS.supports('animation-timeline', 'scroll()');
+      const onScroll = () => {
+        headerShell?.classList.toggle('is-scrolled', window.scrollY > 24);
+        if (!nativeScrollAnim && progressBar) {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.min(1, Math.max(0, window.scrollY / max));
+          progressBar.style.transform = `scaleX(${pct})`;
         }
       };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
-      const applyScheme = (scheme: string | null) => {
-        if (meta) meta.content = scheme ?? 'light dark';
-      };
+      // 5. Scroll Reveal IntersectionObserver Fallback
+      if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+          matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                (entry.target as HTMLElement).style.opacity = '1';
+                (entry.target as HTMLElement).style.transform = 'translateY(0)';
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        document.querySelectorAll<HTMLElement>('.scroll-reveal').forEach((el) => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(18px)';
+          el.style.transition = 'opacity 460ms ease, transform 460ms cubic-bezier(0.22, 1, 0.36, 1)';
+          obs.observe(el);
+        });
+      }
 
-      toggle?.addEventListener('click', () => {
-        const systemScheme = media.matches ? 'dark' : 'light';
-        const current = readStored() ?? systemScheme;
-        const next = current === 'dark' ? 'light' : 'dark';
-        try {
-          if (next === systemScheme) {
-            localStorage.removeItem('color-scheme');
-            applyScheme(null);
-          } else {
-            localStorage.setItem('color-scheme', next);
-            applyScheme(next);
-          }
-        } catch {
-          applyScheme(next);
+      // 6. Command Palette (⌘K / Ctrl+K)
+      const cmdkDialog = document.getElementById('cmdk-dialog') as HTMLDialogElement | null;
+      const cmdkInput = document.getElementById('cmdk-input') as HTMLInputElement | null;
+      const cmdkList = document.getElementById('cmdk-list') as HTMLUListElement | null;
+
+      interface CmdItem {
+        label: string;
+        meta: string;
+        run: () => void;
+      }
+
+      const COMMANDS: CmdItem[] = [
+        { label: '前往下载区 (v0.2.0 Windows)', meta: '#download', run: () => { location.hash = 'download'; } },
+        { label: '查看七大 Safe Rust 内核架构', meta: '#architecture', run: () => { location.hash = 'architecture'; } },
+        { label: '查看实机界面画廊', meta: '#screenshots', run: () => { location.hash = 'screenshots'; } },
+        { label: '体验自定义图标 Dock', meta: '#brand', run: () => { location.hash = 'brand'; } },
+        { label: '查看开源路线图', meta: '#roadmap', run: () => { location.hash = 'roadmap'; } },
+        { label: '切换主题：玄曜石墨 (Obsidian)', meta: 'Theme', run: () => setSiteTheme('obsidian') },
+        { label: '切换主题：暖纸编辑 (Paper)', meta: 'Theme', run: () => setSiteTheme('paper') },
+        { label: '切换主题：精密白瓷 (Porcelain)', meta: 'Theme', run: () => setSiteTheme('porcelain') },
+        { label: '切换主题：战术终端 (Terminal)', meta: 'Theme', run: () => setSiteTheme('terminal') },
+        {
+          label: '复制 v0.2.0 NSIS SHA-256 校验值',
+          meta: 'Copy',
+          run: () => {
+            navigator.clipboard?.writeText('c21160d1c2f2e0655b388b96033994d1ae8ddfb9349279b8c9812d87f5d0176a').catch(() => {});
+          },
+        },
+        { label: '打开 GitHub 开源仓库', meta: 'External', run: () => window.open('https://github.com/imyasonly/riffwave', '_blank', 'noopener,noreferrer') },
+        { label: '打开个人技术博客', meta: 'External', run: () => window.open('https://blog.riffwave.top', '_blank', 'noopener,noreferrer') },
+      ];
+
+      let cmdIdx = 0;
+      let filteredCmds = COMMANDS;
+
+      function renderCmds(query: string) {
+        if (!cmdkList) return;
+        const q = query.trim().toLowerCase();
+        filteredCmds = q
+          ? COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q))
+          : COMMANDS;
+        cmdIdx = 0;
+        cmdkList.innerHTML = '';
+        filteredCmds.forEach((cmd, i) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cmdk-item';
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', String(i === cmdIdx));
+          btn.innerHTML = `<span>${cmd.label}</span><small>${cmd.meta}</small>`;
+          btn.addEventListener('click', () => {
+            if (cmdkDialog) void closeTopLayer(cmdkDialog);
+            cmd.run();
+          });
+          li.appendChild(btn);
+          cmdkList.appendChild(li);
+        });
+      }
+
+      function openCmdk() {
+        if (!cmdkDialog) return;
+        if (cmdkInput) cmdkInput.value = '';
+        renderCmds('');
+        cmdkDialog.showModal();
+        cmdkInput?.focus();
+      }
+
+      document.getElementById('cmdk-open')?.addEventListener('click', openCmdk);
+      document.getElementById('cmdk-close')?.addEventListener('click', () => {
+        if (cmdkDialog) void closeTopLayer(cmdkDialog);
+      });
+      cmdkDialog?.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        void closeTopLayer(cmdkDialog);
+      });
+      cmdkDialog?.addEventListener('click', (e) => {
+        if (e.target === cmdkDialog) void closeTopLayer(cmdkDialog);
+      });
+
+      cmdkInput?.addEventListener('input', () => renderCmds(cmdkInput.value));
+      cmdkInput?.addEventListener('keydown', (e) => {
+        if (!cmdkList) return;
+        const buttons = Array.from(cmdkList.querySelectorAll<HTMLButtonElement>('.cmdk-item'));
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          cmdIdx = buttons.length ? (cmdIdx + 1) % buttons.length : 0;
+          buttons.forEach((b, i) => b.setAttribute('aria-selected', String(i === cmdIdx)));
+          buttons[cmdIdx]?.scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          cmdIdx = buttons.length ? (cmdIdx - 1 + buttons.length) % buttons.length : 0;
+          buttons.forEach((b, i) => b.setAttribute('aria-selected', String(i === cmdIdx)));
+          buttons[cmdIdx]?.scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter' && filteredCmds[cmdIdx]) {
+          e.preventDefault();
+          const chosen = filteredCmds[cmdIdx];
+          if (cmdkDialog) void closeTopLayer(cmdkDialog);
+          chosen.run();
         }
       });
 
-      window.addEventListener('storage', (e) => {
-        if (e.key === 'color-scheme') applyScheme(readStored());
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cmdkDialog?.open) void closeTopLayer(cmdkDialog);
+          else openCmdk();
+        }
       });
     </script>
   </body>

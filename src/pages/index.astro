@@ -1,58 +1,67 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HeroWorkbench from '../components/HeroWorkbench.astro';
+import BridgeFlow from '../components/BridgeFlow.astro';
 
 const crates = [
   {
     name: 'core-harness',
-    title: 'Native Agent · 智能护盾 · 多 CLI 编排',
+    wide: true,
+    title: 'Native Agent · 安全护盾 · 多 CLI 协议网关',
     desc: '内置 Native Agent 读写改执行循环、ACP 协议与 MCP / Skills / Connectors 插件体系；内嵌本地协议网关，统一驱动 Claude Code、Codex 与 WorkBuddy。',
     highlight: 'Key 级 FNV-1a 指纹熔断冷却、401/402/429 错误分类与跨 SSE 可逆隐私脱敏（{{RW_SECRET_*}}），支持 AI 一键生成启动脚本。',
   },
   {
-    name: 'core-git',
-    title: '专业级多仓库 Git 工作台',
-    desc: '单目录多 Git 仓库自动发现与切换，左侧分支/引用树联动右侧自研分栏 Diff 主视图，兼容本机 SSH/GPG/Hooks 并守住 Option Injection 安全防线。',
-    highlight: '差异上下箭头跳转、块级替换/应用、3-Way 冲突合并、交互式变基、Worktree 隔离与零污染 Shadow Checkpoints。',
+    name: 'core-code',
+    wide: true,
+    title: '自研 RiffDiffView 与 10MB+ 大文件分块索引',
+    desc: '文件树与全文搜索合一，集成 Monaco 编辑器、支持右侧直接编辑的 RiffDiffView 分栏比对、富预览、符号提取与 Quick Open。',
+    highlight: '100% Safe Rust 64KB 分块索引无 mmap 崩溃风险，默认 IDEA 风格可自定义快捷键，支持系统右键打开 141 种格式。',
   },
   {
-    name: 'core-code',
-    title: '自研 RiffDiffView 与 10MB+ 大文件索引',
-    desc: '文件树与全文搜索合一，集成 Monaco 编辑器、自研支持右侧直接编辑的 RiffDiffView 分栏比对、富预览、符号解析与 Quick Open。',
-    highlight: '100% Safe Rust 64KB 分块索引无 mmap 崩溃风险，默认 IDEA 风格可自定义快捷键，支持系统右键打开 141 种文件格式。',
+    name: 'core-git',
+    wide: false,
+    title: '多仓库专业 Git 引擎',
+    desc: '单目录多仓库自动发现与切换，分支图谱、3-Way 合并、交互式变基、Worktree 隔离与 Shadow Checkpoints。',
+    highlight: '全入口拦截 Option Injection，兼容本机 SSH/GPG/Hooks。',
   },
   {
     name: 'core-db',
-    title: '纯 Rust 多引擎数据库工作台与 MCP',
-    desc: '原生驱动覆盖 PostgreSQL、MySQL、MariaDB、SQLite、MSSQL、ClickHouse、Redis 与 MongoDB，告别沉重跨平台数据库客户端。',
-    highlight: '可视化建表、ER 关系图、执行计划解析、大字段检视器、SQL 护栏、哈希链审计日志与独立 DB MCP Server。',
+    wide: false,
+    title: '8 引擎纯 Rust 数据库与 MCP',
+    desc: '原生支持 PostgreSQL、MySQL、MariaDB、SQLite、MSSQL、ClickHouse、Redis 与 MongoDB。',
+    highlight: 'ER 图、执行计划、SQL 护栏、哈希链审计与独立 DB MCP Server。',
   },
   {
     name: 'core-ops',
-    title: '纯 Rust SSH / SFTP 与企业级 Ops MCP',
-    desc: '基于 russh + russh-sftp 构建零 OpenSSL 外部依赖远程引擎，支持跳板机链路、隧道转发、PPK 密钥与双栏 SFTP。',
-    highlight: '无侵入 /proc 与 Docker 实时监控探针、发布配方一键部署、命令护栏与独立 Ops MCP Server，报错日志直连 AI。',
+    wide: false,
+    title: '纯 Rust SSH / SFTP 与 Ops MCP',
+    desc: '基于 russh 零 OpenSSL 外部依赖，支持跳板机链路、端口隧道、PPK v2/v3、容器监控与双栏 SFTP。',
+    highlight: '内置独立 Ops MCP Server（Bearer / OAuth JWKS）与发布配方。',
   },
   {
     name: 'core-http',
+    wide: false,
     title: 'Git 友好的本地 API 调试器',
-    desc: '原生 reqwest / WebSocket 发包无跨域限制，告别 1GB 内存且强制云登录的臃肿调试客户端。',
-    highlight: '明文 .riffwave/api/*.toml 集合随仓库版本化，支持多框架路由自动发现、批量断言、环境变量插值与 500 响应一键回传 AI。',
+    desc: '原生 reqwest / WebSocket 发包无跨域限制，明文 .riffwave/api/*.toml 集合随仓库版本化。',
+    highlight: '多框架路由自动发现、批量断言与环境变量插值。',
   },
   {
     name: 'core-bridge',
+    wide: true,
     title: '统一诊断上下文总线（核心灵魂）',
-    desc: '将 Git 合并冲突、HTTP 异常响应、数据库报错与远程服务器日志抽象为强类型 DiagnosticContext，一键路由进活跃 AI Agent。',
-    highlight: '彻底告别在四五个窗口间来回复制粘贴报错，真正跑通“写 → 测 → 查库 → 发 → 修”一体化闭环。',
+    desc: '将 Git 合并冲突、HTTP 5xx 响应、SQL 查询报错与远程服务器异常日志抽象为强类型 DiagnosticContext，一键路由进活跃 AI Agent，彻底告别在四五个窗口间来回复制粘贴报错。',
+    highlight: '真正跑通“写 → 测 → 查库 → 发 → 修”一站式本地闭环。',
   },
 ];
 
 const iconThemes = [
-  { id: 'blonde', name: 'Blonde', label: '浅金奶黄（默认）' },
-  { id: 'cobalt', name: 'Cobalt', label: '钴蓝' },
-  { id: 'cream', name: 'Cream', label: '奶油' },
-  { id: 'obsidian', name: 'Obsidian', label: '曜石' },
+  { id: 'blonde', name: 'Blonde', label: '浅金奶黄 · 默认' },
+  { id: 'obsidian', name: 'Obsidian', label: '曜石黑' },
+  { id: 'cream', name: 'Cream', label: '奶霜白' },
+  { id: 'sakura', name: 'Sakura', label: '莓果粉' },
   { id: 'sage', name: 'Sage', label: '鼠尾草' },
-  { id: 'sakura', name: 'Sakura', label: '樱粉' },
+  { id: 'cobalt', name: 'Cobalt', label: '晴空蓝' },
 ];
 
 const screenshots = [
@@ -112,41 +121,33 @@ const ecosystem = [
     desc: '持续更新 RiffWave 桌面工作台的 Rust 架构设计、自研 Diff 引擎、多引擎数据库、安装更新与系统级工程笔记。',
   },
   {
-    name: 'RiffWave Workbench（GPL-3.0-or-later 开源）',
+    name: 'RiffWave Workbench（GPL-3.0-or-later）',
     domain: 'github.com/imyasonly/riffwave',
     url: 'https://github.com/imyasonly/riffwave',
     status: 'v0.2.0 已开源',
     tagline: 'Rust + Tauri v2 原生开发发布工作台',
-    desc: '融合 Native Agent、RiffDiffView 代码工作台、多仓库 Git、多引擎 DB Studio、API 调试与纯 Rust SSH/SFTP 运维。',
+    desc: '融合 Native Agent、RiffDiffView 代码工作台、多仓库 Git、8 引擎 DB Studio、API 调试与纯 Rust SSH/SFTP 运维。',
   },
 ];
 
 const stages = [
   {
     stage: 'Stage 0',
-    status: '已上线',
-    statusTone: 'done',
     title: '个人技术中心 + Safe Rust Workspace 骨架',
     desc: '上线 riffwave.top 官网与 blog.riffwave.top 个人技术中心，打通多仓独立管理基座。',
   },
   {
     stage: 'Stage 1 · v0.1',
-    status: '已完成',
-    statusTone: 'done',
     title: '六大 Safe Rust 内核 + 原生 Tauri v2 工作台',
     desc: '独立 Rust 内核（零 unsafe）与全套桌面 IPC 全部落地，并补齐中英双语、启动闪屏与系统托盘同步。',
   },
   {
     stage: 'Stage 2 · 12/25-28',
-    status: '已完成',
-    statusTone: 'done',
     title: 'core-db 多引擎数据库、Ops/DB MCP 与自研 RiffDiffView',
     desc: '新增 8 引擎数据库模块与独立 MCP Server、企业级 SSH 跳板机/隧道/审计日志，并自研支持右侧直接编辑的分栏 Diff 引擎。',
   },
   {
     stage: 'Stage 3 · v0.2.0',
-    status: '已上线',
-    statusTone: 'done',
     title: 'GPL-3.0-or-later 正式开源 · 安装器优化 · 应用内自动更新',
     desc: '源码正式公开至 GitHub；全面升级 NSIS（简中/英/繁中 + 品牌视觉 + 文件夹右键菜单）与 WiX MSI 安装器，内置双源校验应用内更新器。',
   },
@@ -158,39 +159,47 @@ const stages = [
   description="RiffWave（GPL-3.0-or-later）：基于 Tauri v2 与七大独立 Safe Rust Core 构建，融合 Native Agent、自研 RiffDiffView、多仓库 Git、8 引擎数据库、API 调试与纯 Rust SSH/SFTP 运维。"
 >
   <section class="hero">
-    <div class="container">
+    <div class="hero-ambient" aria-hidden="true">
+      <div class="hero-radial"></div>
+      <canvas id="wave-canvas"></canvas>
+    </div>
+
+    <div class="container hero-inner">
       <div class="hero-copy">
         <span class="eyebrow">
           <span class="dot-live" aria-hidden="true"></span>
-          Open Source · GPL-3.0-or-later · v0.2.0 正式开源发布
+          Open Source · GPL-3.0-or-later · v0.2.0 正式发布
         </span>
+
         <h1>
           Riff with AI.<br />
-          <span class="gradient-text">一站式打通开发、数据库与服务器上线。</span>
+          <span class="gradient-text">一个原生工作台，打通写代码到上线。</span>
         </h1>
+
         <p class="lead">
-          不用在 VS Code、终端、数据库客户端、Git 工具、Postman 和 SSH 之间来回切换。
-          RiffWave 用 <strong>Rust + Tauri v2</strong> 将 Native Agent 安全护盾、自研 <strong>RiffDiffView</strong>、多仓库 Git、8 引擎 DB Studio 与纯 Rust 运维闭环合二为一。
+          基于 <strong>Rust + Tauri v2</strong> 与七大纯 Safe Rust 内核打造：
+          把 Native Agent 安全护盾、自研 <strong>RiffDiffView</strong>、多仓库 Git、8 引擎数据库、API 调试与纯 Rust SSH/MCP 收拢进克制、迅捷的桌面体验。
         </p>
+
         <div class="hero-actions">
-          <a href="#download" class="btn btn-primary" id="hero-download-btn">下载 v0.2.0 (Windows)</a>
+          <a href="#download" class="btn btn-beam" id="hero-download-btn">下载 v0.2.0 (Windows)</a>
           <a href="https://github.com/imyasonly/riffwave" class="btn" rel="noopener noreferrer">GitHub 开源仓库</a>
           <a href="https://blog.riffwave.top" class="btn">开发实录</a>
         </div>
       </div>
 
-      <ul class="metrics-strip" role="list">
+      <ul class="metrics-strip scroll-reveal" role="list">
         <li class="metric-card">
           <strong>7 Crates</strong>
           <span>完全解耦的 Safe Rust 核心（0 unsafe）</span>
         </li>
         <li class="metric-card">
-          <strong>GPL-3.0</strong>
-          <span>GPL-3.0-or-later 协议正式开源</span>
+          <strong>18.09 MiB</strong>
+          <span>ThinLTO 优化后的 NSIS 安装包体积</span>
         </li>
         <li class="metric-card">
           <strong>141 Formats</strong>
-          <span>单源化右键关联打开（零侵入 HKCU）</span>
+          <span>零侵入 HKCU 右键打开与文件夹菜单</span>
         </li>
         <li class="metric-card">
           <strong>Auto-Update</strong>
@@ -198,208 +207,77 @@ const stages = [
         </li>
       </ul>
 
-      <div class="workbench" aria-label="RiffWave 桌面工作台核心能力预览">
-        <div class="workbench-bar">
-          <div class="window-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="workbench-tabs" role="tablist" aria-label="工作区模块预览">
-            <button type="button" class="wb-tab" role="tab" id="tab-harness" aria-selected="true" aria-controls="panel-harness">
-              AI Studio
-            </button>
-            <button type="button" class="wb-tab" role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" tabindex="-1">
-              Code &amp; Diff
-            </button>
-            <button type="button" class="wb-tab" role="tab" id="tab-db" aria-selected="false" aria-controls="panel-db" tabindex="-1">
-              DB Studio
-            </button>
-            <button type="button" class="wb-tab" role="tab" id="tab-ops" aria-selected="false" aria-controls="panel-ops" tabindex="-1">
-              Deploy &amp; Ops
-            </button>
-          </div>
-          <span class="wb-badge">RiffWave v0.2.0 · GPL-3.0-or-later</span>
-        </div>
-
-        <div class="wb-panel" role="tabpanel" id="panel-harness" aria-labelledby="tab-harness">
-          <div class="wb-pane">
-            <h3>core-harness · Native Agent + ACP + Guard</h3>
-            <pre>{`Agents:    Native Agent | Claude Code | Codex | WorkBuddy
-Plugins:   MCP Servers · Connectors · Skills · Launch Scripts
-Health:    FNV-1a Key Circuit Breaker (401/402/429/5xx)
-Privacy:   SecretRedactor <-> StreamRestorer ({{RW_SECRET_*}})`}</pre>
-          </div>
-          <div class="wb-pane">
-            <h3>安全护盾与工具调用流</h3>
-            <pre>{`> 帮我检查并修复登录接口超时，顺便生成启动脚本
-[✓] 自动创建 Shadow Checkpoint (无损回滚)
-[✓] 脱敏本地私钥与 DB 连接串 (流式自动还原)
-[✓] 调用 edit_file / run_command / launch_scripts`}</pre>
-            <div class="wb-callout">默认无多余预置线路，用户显式配置，零明文回传前端。</div>
-          </div>
-        </div>
-
-        <div class="wb-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
-          <div class="wb-pane">
-            <h3>core-code · 自研 RiffDiffView &amp; 141 种格式</h3>
-            <pre>{`Diff:      自研 RiffDiffView（右侧直改 / 不等高 hunk 对齐）
-Editor:    Monaco + 富预览 + 文件树全文搜索合一
-Keymap:    IDEA / VS Code / RiffWave 经典 / Eclipse 可自定义
-Large:     64KB 分块索引（无 mmap，10MB+ 毫秒打开）`}</pre>
-          </div>
-          <div class="wb-pane">
-            <h3>系统级右键打开关联与文件夹菜单</h3>
-            <pre>{`Manifest:  src-tauri/open-with-extensions.json (141)
-Windows:   NSIS 自动同步 OpenWith + 文件夹右键菜单
-macOS:     tauri.macos.conf.json fileAssociations
-Check:     pnpm check:extensions 漂移校验单测 ✓`}</pre>
-            <div class="wb-callout">零侵入 HKCU 注册表，绝不抢占默认文件关联。</div>
-          </div>
-        </div>
-
-        <div class="wb-panel" role="tabpanel" id="panel-db" aria-labelledby="tab-db" hidden>
-          <div class="wb-pane">
-            <h3>core-db · 8 大主流引擎纯 Rust 原生支持</h3>
-            <pre>{`SQL:       PostgreSQL · MySQL · MariaDB · SQLite · MSSQL · ClickHouse
-NoSQL:     Redis (Scan/KV/CLI) · MongoDB (Query/Mutate)
-Tools:     可视化建表 · ER 关系图 · 执行计划解析 · 数据导入导出`}</pre>
-          </div>
-          <div class="wb-pane">
-            <h3>企业级护栏与 DB MCP Server</h3>
-            <pre>{`Guard:     只读模式 / DDL 拦截 / 最大行数限制
-Audit:     并发安全的 SHA-256 哈希链审计日志
-MCP:       支持 stdio / Streamable HTTP 暴露给外部 AI 代理`}</pre>
-            <div class="wb-callout">查询报错一键打包 DiagnosticContext 直达 AI 修复。</div>
-          </div>
-        </div>
-
-        <div class="wb-panel" role="tabpanel" id="panel-ops" aria-labelledby="tab-ops" hidden>
-          <div class="wb-pane">
-            <h3>core-ops · 纯 Rust SSH / SFTP &amp; API Lab</h3>
-            <pre>{`Host:   prod-server via russh (零 OpenSSL 依赖)
-Probe:  /proc + Docker 实时监控（无侵入采集）
-SFTP:   双栏传输 + 跳板机 / 隧道转发 + PPK v2/v3
-MCP:    独立 Ops MCP Server (Bearer / OAuth JWKS)`}</pre>
-          </div>
-          <div class="wb-pane">
-            <h3>异常诊断直通 AI Studio</h3>
-            <pre>{`[15:18:04] ERR api-server: sqlx pool timeout (max=5)
-           at crates/api/src/db.rs:84
---------------------------------------------------
-[→ 打包 DiagnosticContext 一键交回 AI 定位修复]`}</pre>
-            <div class="wb-callout">无需在服务器装后台 Agent，日志与 HTTP 500 一键回传 AI。</div>
-          </div>
-        </div>
-      </div>
+      <HeroWorkbench />
     </div>
   </section>
 
-  <section id="download" class="section">
+  <section id="bridge" class="section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Download · <span id="dl-version-label">v0.2.0</span> 正式发布</span>
-        <h2>立即下载 RiffWave 桌面端</h2>
+      <div class="section-head is-centered scroll-reveal">
+        <span class="eyebrow">Diagnostic Bus · core-bridge</span>
+        <h2>报错不再复制粘贴，直达 AI 闭环修复</h2>
         <p>
-          支持应用内自动检查更新与校验升级。主站提供高速直链下载，同时提供 GitHub Releases 备用镜像与 SHA-256 校验值。
+          点击下方任意核心模块节点，实时查看 <code>core-bridge</code> 如何把 Git 冲突、HTTP 5xx、SQL 报错与线上容器日志结构化路由进 AI Studio。
         </p>
       </div>
 
-      <ul class="download-grid" role="list">
-        <li class="download-card is-recommended">
-          <div class="download-meta">
-            <span class="download-badge">推荐 · Windows x64</span>
-            <span id="dl-nsis-size">NSIS · 18.1 MB</span>
-          </div>
-          <h3>Windows 安装版（NSIS）</h3>
-          <p>
-            当前用户免管理员（零 UAC）安装，自动适配简体中文 / English / 繁體中文，集成文件夹右键菜单、141 种格式打开方式与一键应用内自动升级。
-          </p>
-          <div class="download-hash" id="dl-nsis-hash">SHA-256：c21160d1c2f2e0655b388b96…</div>
-          <div class="download-actions">
-            <a
-              id="dl-nsis-cdn"
-              href="https://riffwave.top/releases/v0.2.0/RiffWave_0.2.0_x64-setup.exe"
-              class="btn btn-primary"
-            >高速直链下载 (.exe)</a>
-            <a
-              id="dl-nsis-gh"
-              href="https://github.com/imyasonly/riffwave/releases/download/v0.2.0/RiffWave_0.2.0_x64-setup.exe"
-              class="btn"
-              rel="noopener noreferrer"
-            >GitHub 镜像</a>
-          </div>
-        </li>
+      <BridgeFlow />
+    </div>
+  </section>
 
-        <li class="download-card">
-          <div class="download-meta">
-            <span class="download-badge download-badge-neutral">企业部署 · Windows x64</span>
-            <span id="dl-msi-size">MSI · 23.9 MB</span>
-          </div>
-          <h3>Windows 企业安装版（MSI）</h3>
-          <p>
-            标准 WiX Windows Installer 安装包，固定 UpgradeCode 支持平滑覆盖升级与组策略静默分发，同样支持应用内检查更新。
-          </p>
-          <div class="download-hash" id="dl-msi-hash">SHA-256：47595bc7ae6c6495c82ae28d…</div>
-          <div class="download-actions">
-            <a
-              id="dl-msi-cdn"
-              href="https://riffwave.top/releases/v0.2.0/RiffWave_0.2.0_x64_en-US.msi"
-              class="btn"
-            >高速直链下载 (.msi)</a>
-            <a
-              id="dl-msi-gh"
-              href="https://github.com/imyasonly/riffwave/releases/download/v0.2.0/RiffWave_0.2.0_x64_en-US.msi"
-              class="btn"
-              rel="noopener noreferrer"
-            >GitHub 镜像</a>
-          </div>
-        </li>
+  <section id="architecture" class="section">
+    <div class="container">
+      <div class="section-head scroll-reveal">
+        <span class="eyebrow">Architecture · 7 Safe Rust Crates</span>
+        <h2>重活沉淀进内核，顺手留给每一帧交互</h2>
+        <p>
+          工作区强制 <code>unsafe_code = "forbid"</code>。所有核心引擎可独立编译、独立测试，彻底告别动辄占用 1GB 内存的臃肿工具链。
+        </p>
+      </div>
 
-        <li class="download-card">
-          <div class="download-meta">
-            <span class="download-badge download-badge-neutral">开源源码 · 跨平台</span>
-            <span>GPL-3.0-or-later</span>
-          </div>
-          <h3>macOS / Linux 与源码构建</h3>
-          <p>
-            前往 GitHub Releases 获取历史版本、校验清单（SHA256SUMS.txt），或拉取完整开源仓库在本地通过 <code>pnpm tauri build</code> 自行编译。
-          </p>
-          <div class="download-actions">
-            <a
-              href="https://github.com/imyasonly/riffwave/releases"
-              class="btn"
-              rel="noopener noreferrer"
-            >GitHub Releases</a>
-            <a
-              href="https://github.com/imyasonly/riffwave"
-              class="btn"
-              rel="noopener noreferrer"
-            >查看源码</a>
-          </div>
-        </li>
+      <ul class="bento-grid" role="list" id="bento-grid">
+        {crates.map((item) => (
+          <li class={`bento-card scroll-reveal ${item.wide ? 'is-wide' : ''}`}>
+            <span class="crate-tag">{item.name}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+            <div class="bento-foot">
+              <strong>核心亮点：</strong>{item.highlight}
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
 
   <section id="screenshots" class="section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Live Workbench · 实机界面</span>
-        <h2>克制精确的视觉秩序，沉浸式全栈工程体验</h2>
+      <div class="section-head is-centered scroll-reveal">
+        <span class="eyebrow">Live Workbench · 高清实机画廊</span>
+        <h2>克制精确的视觉秩序，点击任意画面放大检视</h2>
         <p>
-          内置四套精心校准的主题（玄曜石墨 / 暖纸编辑 / 精密白瓷 / 战术终端），高频核心模块可按需自由开关与单模块专注。
+          内置玄曜石墨、暖纸编辑、精密白瓷、战术终端 4 套原生主题（可直接点右上角色点实时体验切换）。
         </p>
       </div>
 
       <ul class="screenshot-grid" role="list">
-        {screenshots.map((shot) => (
-          <li class="screenshot-card">
-            <div class="screenshot-frame">
-              <img src={shot.src} alt={shot.alt} loading="lazy" />
-            </div>
-            <div class="screenshot-meta">
-              <h3>{shot.title}</h3>
-              <p>{shot.desc}</p>
-            </div>
+        {screenshots.map((shot, idx) => (
+          <li class="scroll-reveal">
+            <button
+              type="button"
+              class="screenshot-card"
+              data-lightbox-index={idx}
+              aria-label={`放大查看 ${shot.title}`}
+            >
+              <div class="screenshot-frame">
+                <img src={shot.src} alt={shot.alt} loading="lazy" />
+                <span class="zoom-pill">点击放大 ⤢</span>
+              </div>
+              <div class="screenshot-meta">
+                <h3>{shot.title}</h3>
+                <p>{shot.desc}</p>
+              </div>
+            </button>
           </li>
         ))}
       </ul>
@@ -408,73 +286,127 @@ MCP:    独立 Ops MCP Server (Bearer / OAuth JWKS)`}</pre>
 
   <section id="brand" class="section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Brand Refresh · 6 Custom App Icons</span>
-        <h2>全新浅金奶黄主图标，附带 6 套可自定义主题</h2>
+      <div class="section-head is-centered scroll-reveal">
+        <span class="eyebrow">Brand Identity · 6 Custom Icons</span>
+        <h2>全新浅金奶黄主图标，点选同步预览左上角徽标</h2>
         <p>
-          超椭圆丝滑连续倒圆角与拨片波形柱设计，默认 Blonde 浅金奶黄，可在设置中心一键切换并同步至窗口、任务栏、托盘与快捷方式。
+          悬停感受磁吸放大效果，点击任意图标即可实时替换本页左上角导航图标——与桌面端「一键同步窗口/托盘/快捷方式」体验一致。
         </p>
       </div>
 
-      <ul class="icon-theme-strip" role="list">
-        {iconThemes.map((icon) => (
-          <li class={`icon-theme-card ${icon.id === 'blonde' ? 'is-default' : ''}`}>
-            <img src={`/icons/${icon.id}.png`} width="64" height="64" alt={`${icon.name} 图标预览`} loading="lazy" />
-            <strong>{icon.name}</strong>
-            <span>{icon.label}</span>
-          </li>
-        ))}
-      </ul>
+      <div class="icon-dock-wrap scroll-reveal">
+        <div class="icon-dock" id="icon-dock" role="group" aria-label="选择品牌图标">
+          {iconThemes.map((icon) => (
+            <button
+              type="button"
+              class="dock-item"
+              data-icon-id={icon.id}
+              data-icon-label={`${icon.name} · ${icon.label}`}
+              aria-pressed={icon.id === 'blonde' ? 'true' : 'false'}
+            >
+              <img src={`/icons/${icon.id}.png`} width="60" height="60" alt={`${icon.name} 图标`} loading="lazy" />
+              <strong>{icon.name}</strong>
+            </button>
+          ))}
+        </div>
+        <div class="dock-caption" id="dock-caption">当前预览：Blonde · 浅金奶黄 · 默认</div>
+      </div>
     </div>
   </section>
 
-  <section id="modules" class="section">
+  <section id="download" class="section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Architecture · 7 Decoupled Safe Rust Crates</span>
-        <h2>专业级内核，清爽统一的一体化体验</h2>
+      <div class="section-head is-centered scroll-reveal">
+        <span class="eyebrow">Download · <span id="dl-version-label">v0.2.0</span> 正式发布</span>
+        <h2>立即下载 RiffWave 桌面端</h2>
         <p>
-          所有重活沉淀为可独立编译、可单测的纯 Safe Rust Workspace 模块（<code>unsafe_code = "forbid"</code>），把复杂留给内核、把顺手留给用户。
+          主站提供高速直链并自动读取 <code>/releases/latest.json</code> 刷新版本信息，同时附带 GitHub 镜像与一键复制 SHA-256 校验值。
         </p>
       </div>
 
-      <ul class="grid-3" role="list">
-        {crates.map((item) => (
-          <li class="card">
-            <span class="crate-tag">{item.name}</span>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-            <div class="dual-list">
-              <span><strong>核心亮点：</strong>{item.highlight}</span>
-            </div>
-          </li>
-        ))}
+      <ul class="download-grid" role="list">
+        <li class="download-card is-recommended scroll-reveal">
+          <div class="download-meta">
+            <span class="download-badge">推荐 · Windows x64</span>
+            <span id="dl-nsis-size">NSIS · 18.1 MB</span>
+          </div>
+          <h3>Windows 安装版（NSIS）</h3>
+          <p>
+            当前用户免管理员（零 UAC）安装，自动适配简中 / English / 繁中，集成文件夹右键菜单、141 种格式打开方式与一键应用内升级。
+          </p>
+          <div class="download-hash-row">
+            <span id="dl-nsis-hash">SHA-256：c21160d1c2f2e0655b388b96…</span>
+            <button
+              type="button"
+              class="copy-hash-btn"
+              id="copy-nsis-hash"
+              data-hash="c21160d1c2f2e0655b388b96033994d1ae8ddfb9349279b8c9812d87f5d0176a"
+            >复制</button>
+          </div>
+          <div class="download-actions">
+            <a id="dl-nsis-cdn" href="https://riffwave.top/releases/v0.2.0/RiffWave_0.2.0_x64-setup.exe" class="btn btn-beam">高速直链 (.exe)</a>
+            <a id="dl-nsis-gh" href="https://github.com/imyasonly/riffwave/releases/download/v0.2.0/RiffWave_0.2.0_x64-setup.exe" class="btn" rel="noopener noreferrer">GitHub 镜像</a>
+          </div>
+        </li>
+
+        <li class="download-card scroll-reveal">
+          <div class="download-meta">
+            <span class="download-badge download-badge-neutral">企业部署 · Windows x64</span>
+            <span id="dl-msi-size">MSI · 23.9 MB</span>
+          </div>
+          <h3>Windows 企业安装版（MSI）</h3>
+          <p>
+            标准 WiX Windows Installer 安装包，固定 UpgradeCode 支持平滑覆盖升级与组策略静默分发，同样内置应用内检查更新。
+          </p>
+          <div class="download-hash-row">
+            <span id="dl-msi-hash">SHA-256：47595bc7ae6c6495c82ae28d…</span>
+            <button
+              type="button"
+              class="copy-hash-btn"
+              id="copy-msi-hash"
+              data-hash="47595bc7ae6c6495c82ae28dcb1155c365657d527c4a3c759a9af1e9dc527c04"
+            >复制</button>
+          </div>
+          <div class="download-actions">
+            <a id="dl-msi-cdn" href="https://riffwave.top/releases/v0.2.0/RiffWave_0.2.0_x64_en-US.msi" class="btn">高速直链 (.msi)</a>
+            <a id="dl-msi-gh" href="https://github.com/imyasonly/riffwave/releases/download/v0.2.0/RiffWave_0.2.0_x64_en-US.msi" class="btn" rel="noopener noreferrer">GitHub 镜像</a>
+          </div>
+        </li>
+
+        <li class="download-card scroll-reveal">
+          <div class="download-meta">
+            <span class="download-badge download-badge-neutral">开源源码 · 跨平台</span>
+            <span>GPL-3.0-or-later</span>
+          </div>
+          <h3>macOS / Linux 与源码构建</h3>
+          <p>
+            前往 GitHub Releases 获取历史版本、校验清单（SHA256SUMS.txt），或拉取完整开源仓库通过 <code>pnpm tauri build</code> 自行编译。
+          </p>
+          <div class="download-actions">
+            <a href="https://github.com/imyasonly/riffwave/releases" class="btn" rel="noopener noreferrer">GitHub Releases</a>
+            <a href="https://github.com/imyasonly/riffwave" class="btn" rel="noopener noreferrer">查看源码</a>
+          </div>
+        </li>
       </ul>
     </div>
   </section>
 
   <section id="ecosystem" class="section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">RiffWave Ecosystem · 旗下站点与产品矩阵</span>
-        <h2>不止一款工具，而是一整套围绕灵感与工程的创作生态</h2>
-        <p>
-          从 AI 视觉画布、独立音乐文化档案，到 Rust 开源开发工作台与个人技术中心，所有项目共享同一套极客审美与长期主义。
-        </p>
+      <div class="section-head scroll-reveal">
+        <span class="eyebrow">RiffWave Ecosystem · 产品矩阵</span>
+        <h2>不止一款工具，而是一整套围绕灵感与工程的生态</h2>
       </div>
 
       <ul class="grid-2" role="list">
         {ecosystem.map((site) => (
-          <li>
+          <li class="scroll-reveal">
             <a href={site.url} class="eco-card" rel="noopener noreferrer">
               <div class="eco-head">
                 <span class="eco-domain">{site.domain}</span>
                 <span class="eco-status">● {site.status}</span>
               </div>
-              <h3>
-                <span>{site.name}</span>
-                <span aria-hidden="true">↗</span>
-              </h3>
+              <h3>{site.name} ↗</h3>
               <p><strong>{site.tagline}</strong> — {site.desc}</p>
             </a>
           </li>
@@ -485,24 +417,21 @@ MCP:    独立 Ops MCP Server (Bearer / OAuth JWKS)`}</pre>
 
   <section id="roadmap" class="section">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head scroll-reveal">
         <span class="eyebrow">Roadmap · Build in Public</span>
-        <h2>分阶段打透，每一块都经得起开源社区检验</h2>
-        <p>
-          不闭门造车，也不糊弄玩具版本。每个阶段攻克的工程难点、性能基准与踩坑实录，都会同步连载在个人技术中心。
-        </p>
+        <h2>分阶段打透，每一步都公开可验</h2>
       </div>
 
       <ol class="roadmap">
         {stages.map((item) => (
-          <li class="roadmap-item">
+          <li class="roadmap-item scroll-reveal">
             <span class="stage-pill">{item.stage}</span>
             <div>
               <div class="roadmap-head">
                 <h3>{item.title}</h3>
-                <span class={`status-badge status-${item.statusTone}`}>{item.status}</span>
+                <span class="status-done">已上线</span>
               </div>
-              <p>{item.desc}</p>
+              <p style="color: var(--text-secondary); font-size: 0.94rem;">{item.desc}</p>
             </div>
           </li>
         ))}
@@ -512,15 +441,15 @@ MCP:    独立 Ops MCP Server (Bearer / OAuth JWKS)`}</pre>
 
   <section class="section">
     <div class="container">
-      <div class="cta-box">
+      <div class="cta-box scroll-reveal">
         <div>
           <h2>开源开放，欢迎 Star 与共同构建</h2>
           <p>
-            RiffWave 已以 <strong>GPL-3.0-or-later</strong> 协议正式开源，完整架构复盘与开发实录持续更新在 <strong>blog.riffwave.top</strong>。
+            RiffWave 已以 <strong>GPL-3.0-or-later</strong> 协议正式开源。按下 <kbd style="font-family:var(--font-mono);font-size:0.82em;padding:2px 6px;border-radius:5px;border:1px solid var(--border-strong)">⌘K</kbd> 随时探索本页所有交互。
           </p>
         </div>
         <div class="hero-actions">
-          <a href="#download" class="btn btn-primary">下载 v0.2.0</a>
+          <a href="#download" class="btn btn-beam">下载 v0.2.0</a>
           <a href="https://github.com/imyasonly/riffwave" class="btn" rel="noopener noreferrer">Star on GitHub</a>
           <a href="https://blog.riffwave.top" class="btn">阅读技术博客</a>
         </div>
@@ -528,34 +457,203 @@ MCP:    独立 Ops MCP Server (Bearer / OAuth JWKS)`}</pre>
     </div>
   </section>
 
-  <script>
-    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const panels = Array.from(document.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+  <script define:vars={{ screenshots }}>
+    // 1. Ambient Acoustic-Wave Canvas (pauses offscreen, respects reduced motion & WCAG 2.2.2 button)
+    const canvas = document.getElementById('wave-canvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let rafId = 0;
+      let t = 0;
+      let inView = true;
 
-    const activateTab = (target: HTMLButtonElement) => {
-      tabs.forEach((tab) => {
-        const selected = tab === target;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-      });
-      panels.forEach((panel) => {
-        panel.hidden = panel.id !== target.getAttribute('aria-controls');
-      });
-    };
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(canvas.clientWidth * dpr);
+        canvas.height = Math.floor(canvas.clientHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
 
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => activateTab(tab));
-      tab.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        const nextIdx = e.key === 'ArrowRight' ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
-        const nextTab = tabs[nextIdx];
-        activateTab(nextTab);
-        nextTab.focus();
+      const readWaveColors = () => {
+        const cs = getComputedStyle(document.documentElement);
+        return {
+          c1: cs.getPropertyValue('--wave-rgb').trim() || '240, 198, 107',
+          c2: cs.getPropertyValue('--wave-alt-rgb').trim() || '229, 107, 36',
+        };
+      };
+
+      const drawFrame = () => {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        const { c1, c2 } = readWaveColors();
+
+        const ribbons = [
+          { amp: 34, freq: 0.0042, speed: 0.011, yOff: 0.56, color: c1, alpha: 0.24, width: 1.6 },
+          { amp: 24, freq: 0.0061, speed: -0.008, yOff: 0.62, color: c2, alpha: 0.2, width: 1.2 },
+          { amp: 42, freq: 0.0031, speed: 0.007, yOff: 0.48, color: c1, alpha: 0.13, width: 1 },
+        ];
+
+        for (const r of ribbons) {
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 10) {
+            const env = Math.sin((x / w) * Math.PI);
+            const y = h * r.yOff + Math.sin(x * r.freq + t * r.speed * 100) * r.amp * env;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(${r.color}, ${r.alpha})`;
+          ctx.lineWidth = r.width;
+          ctx.stroke();
+        }
+      };
+
+      const shouldAnimate = () =>
+        inView &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        document.documentElement.getAttribute('data-motion') !== 'paused';
+
+      const loop = () => {
+        if (!shouldAnimate()) {
+          rafId = 0;
+          return;
+        }
+        t += 0.016;
+        drawFrame();
+        rafId = requestAnimationFrame(loop);
+      };
+
+      const syncWave = () => {
+        drawFrame();
+        if (shouldAnimate() && !rafId) rafId = requestAnimationFrame(loop);
+        if (!shouldAnimate() && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      };
+
+      resize();
+      window.addEventListener('resize', () => { resize(); drawFrame(); });
+      window.addEventListener('rw-theme-change', drawFrame);
+      window.addEventListener('rw-motion-change', syncWave);
+
+      const obs = new IntersectionObserver((entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        syncWave();
+      });
+      obs.observe(canvas);
+      syncWave();
+    }
+
+    // 2. Multi-Card Pointer Spotlight Glow (rAF throttled)
+    const bentoGrid = document.getElementById('bento-grid');
+    if (bentoGrid && matchMedia('(hover: hover)').matches) {
+      let pendingEvt = null;
+      let spotRaf = 0;
+      bentoGrid.addEventListener('pointermove', (e) => {
+        pendingEvt = e;
+        if (spotRaf) return;
+        spotRaf = requestAnimationFrame(() => {
+          spotRaf = 0;
+          const ev = pendingEvt;
+          if (!ev) return;
+          bentoGrid.querySelectorAll('.bento-card').forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${ev.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${ev.clientY - rect.top}px`);
+          });
+        });
+      });
+    }
+
+    // 3. Tactile 6-Icon Brand Dock (Proximity Magnification + Live Navbar Sync)
+    const dock = document.getElementById('icon-dock');
+    const navIcon = document.getElementById('nav-brand-icon');
+    const dockCaption = document.getElementById('dock-caption');
+    if (dock) {
+      const items = Array.from(dock.querySelectorAll('.dock-item'));
+      if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        dock.addEventListener('pointermove', (e) => {
+          items.forEach((btn) => {
+            const r = btn.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const dist = Math.abs(e.clientX - cx);
+            const scale = Math.max(1, 1.32 - dist / 240);
+            btn.style.transform = `scale(${scale.toFixed(3)}) translateY(${((1 - scale) * 16).toFixed(1)}px)`;
+          });
+        });
+        dock.addEventListener('pointerleave', () => {
+          items.forEach((btn) => { btn.style.transform = ''; });
+        });
+      }
+      items.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.iconId || 'blonde';
+          const label = btn.dataset.iconLabel || id;
+          items.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (navIcon) navIcon.setAttribute('src', `/icons/${id}.png`);
+          if (dockCaption) dockCaption.textContent = `当前预览：${label}`;
+        });
+      });
+    }
+
+    // 4. Screenshot Lightbox Native Top-Layer Dialog
+    const lbDialog = document.getElementById('lightbox-dialog');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbDesc = document.getElementById('lightbox-desc');
+    let lbIndex = 0;
+
+    function showLightbox(idx) {
+      if (!lbDialog || !lbImg || !lbTitle || !lbDesc) return;
+      lbIndex = (idx + screenshots.length) % screenshots.length;
+      const shot = screenshots[lbIndex];
+      lbImg.src = shot.src;
+      lbImg.alt = shot.alt;
+      lbTitle.textContent = shot.title;
+      lbDesc.textContent = shot.desc;
+      if (!lbDialog.open) lbDialog.showModal();
+    }
+
+    document.querySelectorAll('[data-lightbox-index]').forEach((btn) => {
+      btn.addEventListener('click', () => showLightbox(Number(btn.dataset.lightboxIndex)));
+    });
+    document.getElementById('lightbox-prev')?.addEventListener('click', () => showLightbox(lbIndex - 1));
+    document.getElementById('lightbox-next')?.addEventListener('click', () => showLightbox(lbIndex + 1));
+    document.getElementById('lightbox-close')?.addEventListener('click', () => {
+      if (lbDialog && window.__rwCloseDialog) window.__rwCloseDialog(lbDialog);
+    });
+    lbDialog?.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      if (window.__rwCloseDialog) window.__rwCloseDialog(lbDialog);
+    });
+    lbDialog?.addEventListener('click', (e) => {
+      if (e.target === lbDialog && window.__rwCloseDialog) window.__rwCloseDialog(lbDialog);
+    });
+    window.addEventListener('keydown', (e) => {
+      if (!lbDialog?.open) return;
+      if (e.key === 'ArrowLeft') showLightbox(lbIndex - 1);
+      if (e.key === 'ArrowRight') showLightbox(lbIndex + 1);
+    });
+
+    // 5. One-click Copy SHA-256 Micro-interaction
+    document.querySelectorAll('.copy-hash-btn[data-hash]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const hash = btn.dataset.hash;
+        if (!hash) return;
+        try {
+          await navigator.clipboard.writeText(hash);
+          const orig = btn.textContent;
+          btn.textContent = '✓ 已复制';
+          btn.classList.add('is-copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('is-copied');
+          }, 1600);
+        } catch {}
       });
     });
 
-    // Progressive enhancement: hydrate latest release links, sizes & SHA-256 from CDN manifest
+    // 6. Live Release Hydration from /releases/latest.json
     fetch('/releases/latest.json', { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -566,29 +664,33 @@ MCP:    独立 Ops MCP Server (Bearer / OAuth JWKS)`}</pre>
         if (verLabel) verLabel.textContent = tag;
         if (heroBtn) heroBtn.textContent = `下载 ${tag} (Windows)`;
 
-        const fmtSize = (n: number) => `${(n / (1024 * 1024)).toFixed(1)} MB`;
+        const fmtSize = (n) => `${(n / (1024 * 1024)).toFixed(1)} MB`;
         const nsis = data.platforms['windows-x86_64-nsis'];
         if (nsis) {
-          const cdn = document.getElementById('dl-nsis-cdn') as HTMLAnchorElement | null;
-          const gh = document.getElementById('dl-nsis-gh') as HTMLAnchorElement | null;
+          const cdn = document.getElementById('dl-nsis-cdn');
+          const gh = document.getElementById('dl-nsis-gh');
           const size = document.getElementById('dl-nsis-size');
           const hash = document.getElementById('dl-nsis-hash');
+          const copyBtn = document.getElementById('copy-nsis-hash');
           if (cdn && nsis.url) cdn.href = nsis.url;
           if (gh && nsis.mirrorUrl) gh.href = nsis.mirrorUrl;
           if (size && nsis.size) size.textContent = `NSIS · ${fmtSize(nsis.size)}`;
           if (hash && nsis.sha256) hash.textContent = `SHA-256：${nsis.sha256.slice(0, 24)}…`;
+          if (copyBtn && nsis.sha256) copyBtn.dataset.hash = nsis.sha256;
         }
 
         const msi = data.platforms['windows-x86_64-msi'];
         if (msi) {
-          const cdn = document.getElementById('dl-msi-cdn') as HTMLAnchorElement | null;
-          const gh = document.getElementById('dl-msi-gh') as HTMLAnchorElement | null;
+          const cdn = document.getElementById('dl-msi-cdn');
+          const gh = document.getElementById('dl-msi-gh');
           const size = document.getElementById('dl-msi-size');
           const hash = document.getElementById('dl-msi-hash');
+          const copyBtn = document.getElementById('copy-msi-hash');
           if (cdn && msi.url) cdn.href = msi.url;
           if (gh && msi.mirrorUrl) gh.href = msi.mirrorUrl;
           if (size && msi.size) size.textContent = `MSI · ${fmtSize(msi.size)}`;
           if (hash && msi.sha256) hash.textContent = `SHA-256：${msi.sha256.slice(0, 24)}…`;
+          if (copyBtn && msi.sha256) copyBtn.dataset.hash = msi.sha256;
         }
       })
       .catch(() => undefined);

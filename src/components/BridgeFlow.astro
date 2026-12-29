@@ -1,0 +1,157 @@
+---
+// Interactive core-bridge Signal Flow Topology SVG with live DiagnosticContext inspector.
+---
+
+<div class="bridge-shell scroll-reveal">
+  <div class="bridge-svg-wrap">
+    <svg class="bridge-svg" viewBox="0 0 600 300" fill="none" role="img" aria-label="core-bridge 统一诊断总线信号拓扑">
+      <defs>
+        <linearGradient id="pulseGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="var(--accent-secondary)" />
+          <stop offset="1" stop-color="var(--accent-primary)" />
+        </linearGradient>
+      </defs>
+
+      <!-- Static connector rails -->
+      <path d="M150 48 C 215 48, 225 150, 260 150" stroke="var(--border-strong)" stroke-width="1.5" />
+      <path d="M150 116 C 215 116, 225 150, 260 150" stroke="var(--border-strong)" stroke-width="1.5" />
+      <path d="M150 184 C 215 184, 225 150, 260 150" stroke="var(--border-strong)" stroke-width="1.5" />
+      <path d="M150 252 C 215 252, 225 150, 260 150" stroke="var(--border-strong)" stroke-width="1.5" />
+      <path d="M402 150 L 456 150" stroke="var(--border-strong)" stroke-width="2" />
+
+      <!-- Animated signal pulses -->
+      <path class="bridge-pulse" d="M150 48 C 215 48, 225 150, 260 150" stroke="url(#pulseGrad)" stroke-width="2.2" stroke-dasharray="10 38" stroke-linecap="round" />
+      <path class="bridge-pulse" d="M150 116 C 215 116, 225 150, 260 150" stroke="url(#pulseGrad)" stroke-width="2.2" stroke-dasharray="10 38" stroke-linecap="round" style="animation-delay: -0.6s" />
+      <path class="bridge-pulse" d="M150 184 C 215 184, 225 150, 260 150" stroke="url(#pulseGrad)" stroke-width="2.2" stroke-dasharray="10 38" stroke-linecap="round" style="animation-delay: -1.2s" />
+      <path class="bridge-pulse" d="M150 252 C 215 252, 225 150, 260 150" stroke="url(#pulseGrad)" stroke-width="2.2" stroke-dasharray="10 38" stroke-linecap="round" style="animation-delay: -1.8s" />
+      <path class="bridge-pulse" d="M402 150 L 456 150" stroke="var(--status-ok)" stroke-width="2.8" stroke-dasharray="12 24" stroke-linecap="round" />
+
+      <!-- Source nodes (clickable/focusable) -->
+      <g class="bridge-node" data-bridge-src="git" role="button" tabindex="0" aria-label="查看 Git 合并冲突诊断示例">
+        <rect x="16" y="26" width="134" height="44" rx="10" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="1.4" />
+        <text x="83" y="46" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">core-git</text>
+        <text x="83" y="61" text-anchor="middle" fill="var(--text-secondary)" font-size="10">3-Way 合并冲突</text>
+      </g>
+
+      <g class="bridge-node" data-bridge-src="http" role="button" tabindex="0" aria-label="查看 HTTP 500 诊断示例">
+        <rect x="16" y="94" width="134" height="44" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+        <text x="83" y="114" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">core-http</text>
+        <text x="83" y="129" text-anchor="middle" fill="var(--text-secondary)" font-size="10">API 500 / 断言失败</text>
+      </g>
+
+      <g class="bridge-node" data-bridge-src="db" role="button" tabindex="0" aria-label="查看 SQL 查询报错诊断示例">
+        <rect x="16" y="162" width="134" height="44" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+        <text x="83" y="182" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">core-db</text>
+        <text x="83" y="197" text-anchor="middle" fill="var(--text-secondary)" font-size="10">慢查询 / SQL 报错</text>
+      </g>
+
+      <g class="bridge-node" data-bridge-src="ops" role="button" tabindex="0" aria-label="查看远程日志诊断示例">
+        <rect x="16" y="230" width="134" height="44" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+        <text x="83" y="250" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">core-ops</text>
+        <text x="83" y="265" text-anchor="middle" fill="var(--text-secondary)" font-size="10">SSH / 容器异常日志</text>
+      </g>
+
+      <!-- Central Hub -->
+      <g>
+        <rect x="260" y="114" width="142" height="72" rx="14" fill="var(--bg-elevated)" stroke="var(--accent-primary)" stroke-width="1.6" />
+        <text x="331" y="144" text-anchor="middle" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="12.5" font-weight="700">core-bridge</text>
+        <text x="331" y="163" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">DiagnosticContext</text>
+      </g>
+
+      <!-- Destination: AI Studio -->
+      <g>
+        <rect x="456" y="114" width="128" height="72" rx="14" fill="var(--bg-elevated)" stroke="var(--status-ok)" stroke-width="1.6" />
+        <text x="520" y="144" text-anchor="middle" fill="var(--status-ok)" font-family="var(--font-mono)" font-size="12" font-weight="700">AI Studio</text>
+        <text x="520" y="163" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">安全快照 + 修复</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="bridge-inspector" aria-live="polite">
+    <div class="bridge-inspector-head">
+      <span id="bridge-title">DiagnosticContext · core-git</span>
+      <span>点击左侧节点切换</span>
+    </div>
+    <pre id="bridge-json"></pre>
+    <div class="bridge-fix" id="bridge-fix"></div>
+  </div>
+</div>
+
+<script>
+  const PAYLOADS: Record<string, { title: string; json: string; fix: string }> = {
+    git: {
+      title: 'DiagnosticContext · core-git',
+      json: `{
+  "kind": "git_conflict",
+  "file": "crates/api/src/router.rs",
+  "branch": "feat/updater -> main",
+  "markers": { "ours": 42, "theirs": 48 },
+  "autoCheckpoint": "refs/riffwave/checkpoints/ck-91a"
+}`,
+      fix: '✓ AI 已自动创建 Shadow Checkpoint，解析双侧语义并生成可一键采纳的 3-Way 合并补丁。',
+    },
+    http: {
+      title: 'DiagnosticContext · core-http',
+      json: `{
+  "kind": "http_failure",
+  "method": "POST",
+  "url": "http://127.0.0.1:8080/api/auth/login",
+  "status": 500,
+  "body": "sqlx::Error::PoolTimedOut (max=5)"
+}`,
+      fix: '✓ 自动关联后端 db.rs 连接池配置并定位未释放的事务句柄，附带回归断言验证。',
+    },
+    db: {
+      title: 'DiagnosticContext · core-db',
+      json: `{
+  "kind": "db_query_error",
+  "engine": "postgres",
+  "sql": "SELECT * FROM orders WHERE status = 1",
+  "error": "operator does not exist: text = integer"
+}`,
+      fix: '✓ 自动读取目标表 Schema 与索引，给出类型安全修复 SQL 与 EXPLAIN 优化建议。',
+    },
+    ops: {
+      title: 'DiagnosticContext · core-ops',
+      json: `{
+  "kind": "ops_log_error",
+  "host": "prod-gateway-01",
+  "source": "docker:api-server",
+  "line": "ERR bind :443 permission denied"
+}`,
+      fix: '✓ 敏感密钥已由 SecretRedactor 本地脱敏，直接生成最小权限修复指令与回滚方案。',
+    },
+  };
+
+  const titleEl = document.getElementById('bridge-title');
+  const jsonEl = document.getElementById('bridge-json');
+  const fixEl = document.getElementById('bridge-fix');
+  const nodes = Array.from(document.querySelectorAll<SVGGElement>('[data-bridge-src]'));
+
+  function selectSource(key: string) {
+    const data = PAYLOADS[key] ?? PAYLOADS.git;
+    if (titleEl) titleEl.textContent = data.title;
+    if (jsonEl) jsonEl.textContent = data.json;
+    if (fixEl) fixEl.textContent = data.fix;
+    nodes.forEach((n) => {
+      const rect = n.querySelector('rect');
+      if (!rect) return;
+      const active = n.dataset.bridgeSrc === key;
+      rect.setAttribute('stroke', active ? 'var(--accent-primary)' : 'var(--border-strong)');
+      rect.setAttribute('stroke-width', active ? '1.6' : '1.2');
+    });
+  }
+
+  nodes.forEach((node) => {
+    const key = node.dataset.bridgeSrc || 'git';
+    node.addEventListener('click', () => selectSource(key));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectSource(key);
+      }
+    });
+  });
+
+  selectSource('git');
+</script>

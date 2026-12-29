@@ -1,0 +1,298 @@
+---
+// Interactive 3D-perspective Hero Workbench with 5 tabs, sliding pill indicator,
+// View Transitions panel swap, and a live interactive RiffDiffView playground.
+---
+
+<div class="workbench-stage">
+  <div class="workbench-frame" aria-label="RiffWave 桌面工作台互动预览">
+    <div class="workbench-bar">
+      <div class="window-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="wb-tablist" role="tablist" aria-label="工作区模块互动预览">
+        <div class="wb-tab-indicator" id="wb-indicator" aria-hidden="true"></div>
+        <button type="button" class="wb-tab" role="tab" id="tab-diff" aria-selected="true" aria-controls="panel-diff">
+          RiffDiffView 互动体验
+        </button>
+        <button type="button" class="wb-tab" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" tabindex="-1">
+          AI Studio
+        </button>
+        <button type="button" class="wb-tab" role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" tabindex="-1">
+          Code &amp; 大文件
+        </button>
+        <button type="button" class="wb-tab" role="tab" id="tab-git" aria-selected="false" aria-controls="panel-git" tabindex="-1">
+          Git Pro
+        </button>
+        <button type="button" class="wb-tab" role="tab" id="tab-ops" aria-selected="false" aria-controls="panel-ops" tabindex="-1">
+          Deploy &amp; Ops
+        </button>
+      </div>
+
+      <span class="wb-badge">RiffWave v0.2.0 · 0 unsafe</span>
+    </div>
+
+    <div class="wb-viewport">
+      <!-- Live Interactive RiffDiffView Playground -->
+      <div class="wb-panel" role="tabpanel" id="panel-diff" aria-labelledby="tab-diff">
+        <div class="diff-playground" id="diff-playground">
+          <div class="diff-toolbar">
+            <div class="diff-file">
+              <span>src-tauri/src/commands/updater.rs</span>
+              <span class="diff-stats" id="diff-stats">
+                <span class="stat-add">+7</span>
+                <span class="stat-del">-3</span>
+              </span>
+            </div>
+            <div class="diff-controls">
+              <button type="button" class="diff-btn" id="diff-prev" title="上一处差异">↑ 上一块</button>
+              <button type="button" class="diff-btn" id="diff-next" title="下一处差异">↓ 下一块</button>
+              <button type="button" class="diff-btn is-active" id="diff-mode-split">Split 分栏</button>
+              <button type="button" class="diff-btn" id="diff-mode-unified">Unified 统一</button>
+              <button type="button" class="diff-btn" id="diff-reset">重置示例</button>
+            </div>
+          </div>
+
+          <div class="diff-body" id="diff-body">
+            <!-- Hunk 0 -->
+            <div class="diff-hunk is-focused" data-hunk="0">
+              <div class="diff-hunk-head">
+                <span>@@ -41,5 +41,7 @@ pub async fn verify_installer_sha256()</span>
+                <div class="diff-hunk-actions">
+                  <button type="button" class="diff-btn" data-action="stage" data-hunk="0">✓ 暂存块</button>
+                  <button type="button" class="diff-btn" data-action="revert" data-hunk="0">↩ 还原块</button>
+                </div>
+              </div>
+              <div class="diff-grid" data-grid>
+                <div>
+                  <div class="diff-row"><span class="diff-ln">41</span><span>let bytes = reqwest::get(url).await?;</span></div>
+                  <div class="diff-row is-del"><span class="diff-ln">42</span><span>fs::write(&amp;dest, bytes.bytes().await?)?;</span></div>
+                  <div class="diff-row is-empty"><span class="diff-ln"></span><span> </span></div>
+                  <div class="diff-row is-empty"><span class="diff-ln"></span><span> </span></div>
+                  <div class="diff-row"><span class="diff-ln">43</span><span>Ok(dest)</span></div>
+                </div>
+                <div>
+                  <div class="diff-row"><span class="diff-ln">41</span><span>let mut stream = resp.bytes_stream();</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">42</span><span>let mut hasher = Sha256::new();</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">43</span><span>while let Some(chunk) = stream.next().await &#123;</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">44</span><span>  hasher.update(&amp;chunk?); file.write_all(&amp;chunk)?;</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">45</span><span>&#125; verify_digest(&amp;hasher, expected)?;</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hunk 1 -->
+            <div class="diff-hunk" data-hunk="1">
+              <div class="diff-hunk-head">
+                <span>@@ -128,5 +131,6 @@ fn resolve_update_channel()</span>
+                <div class="diff-hunk-actions">
+                  <button type="button" class="diff-btn" data-action="stage" data-hunk="1">✓ 暂存块</button>
+                  <button type="button" class="diff-btn" data-action="revert" data-hunk="1">↩ 还原块</button>
+                </div>
+              </div>
+              <div class="diff-grid" data-grid>
+                <div>
+                  <div class="diff-row is-del"><span class="diff-ln">128</span><span>const API: &amp;str = "https://api.github.com/...";</span></div>
+                  <div class="diff-row is-del"><span class="diff-ln">129</span><span>check_single_source(API).await</span></div>
+                  <div class="diff-row"><span class="diff-ln">130</span><span>// No fallback or rate-limit guard</span></div>
+                </div>
+                <div>
+                  <div class="diff-row is-add"><span class="diff-ln">131</span><span>const CDN: &amp;str = "https://riffwave.top/releases/latest.json";</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">132</span><span>check_with_fallback(&amp;[CDN, GH_MANIFEST], API).await</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">133</span><span>// Respects Retry-After &amp; X-RateLimit-Reset</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Product Screenshots -->
+      <div class="wb-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" hidden>
+        <div class="wb-shot">
+          <img src="/images/v02/ai-studio.png" alt="RiffWave AI Studio 界面" />
+          <div class="wb-shot-overlay">
+            <span><strong>AI Studio</strong> · Native Agent + ACP 多代理切换与跨 SSE 隐私脱敏</span>
+            <div class="wb-shot-tags">
+              <span>Shadow Checkpoint</span>
+              <span>Key Circuit Breaker</span>
+              <span>MCP / Skills</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wb-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
+        <div class="wb-shot">
+          <img src="/images/v02/code-diff.png" alt="RiffWave Code & Diff 界面" loading="lazy" />
+          <div class="wb-shot-overlay">
+            <span><strong>Code &amp; Diff</strong> · 64KB 分块索引无 mmap 崩溃，支持 141 种格式打开</span>
+            <div class="wb-shot-tags">
+              <span>Monaco + RiffDiffView</span>
+              <span>IDEA Keymap</span>
+              <span>10MB+ Logs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wb-panel" role="tabpanel" id="panel-git" aria-labelledby="tab-git" hidden>
+        <div class="wb-shot">
+          <img src="/images/v02/git-pro.png" alt="RiffWave Git Pro 界面" loading="lazy" />
+          <div class="wb-shot-overlay">
+            <span><strong>Git Pro</strong> · 多仓库发现、分支图谱、3-Way 合并与交互式变基</span>
+            <div class="wb-shot-tags">
+              <span>Multi-Repo</span>
+              <span>Worktrees</span>
+              <span>Option Injection Guard</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wb-panel" role="tabpanel" id="panel-ops" aria-labelledby="tab-ops" hidden>
+        <div class="wb-shot">
+          <img src="/images/v02/deploy-ops.png" alt="RiffWave Deploy & Ops 界面" loading="lazy" />
+          <div class="wb-shot-overlay">
+            <span><strong>Deploy &amp; Ops</strong> · 纯 Rust russh SSH/SFTP 与独立 Ops MCP Server</span>
+            <div class="wb-shot-tags">
+              <span>Zero OpenSSL</span>
+              <span>Jump Host &amp; Tunnel</span>
+              <span>Hash-Chain Audit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tablist = document.querySelector<HTMLElement>('.wb-tablist');
+  const indicator = document.getElementById('wb-indicator');
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.wb-tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.wb-panel'));
+
+  function positionIndicator(active: HTMLButtonElement) {
+    if (!tablist || !indicator) return;
+    const parentRect = tablist.getBoundingClientRect();
+    const tabRect = active.getBoundingClientRect();
+    const x = tabRect.left - parentRect.left - 4;
+    indicator.style.inlineSize = `${tabRect.width}px`;
+    indicator.style.transform = `translateX(${x}px)`;
+  }
+
+  function swapTab(target: HTMLButtonElement) {
+    const update = () => {
+      tabs.forEach((tab) => {
+        const selected = tab === target;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== target.getAttribute('aria-controls');
+      });
+      positionIndicator(target);
+    };
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !reduce) {
+      document.startViewTransition(update);
+    } else {
+      update();
+    }
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => swapTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      swapTab(next);
+      next.focus();
+    });
+  });
+
+  if (tabs[0]) {
+    requestAnimationFrame(() => positionIndicator(tabs[0]));
+    window.addEventListener('resize', () => {
+      const cur = tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
+      positionIndicator(cur);
+    });
+  }
+
+  // Interactive RiffDiffView Playground
+  const diffStats = document.getElementById('diff-stats');
+  const hunks = Array.from(document.querySelectorAll<HTMLElement>('.diff-hunk'));
+  const grids = Array.from(document.querySelectorAll<HTMLElement>('[data-grid]'));
+  const btnSplit = document.getElementById('diff-mode-split');
+  const btnUnified = document.getElementById('diff-mode-unified');
+  const state = hunks.map(() => ({ staged: false, reverted: false }));
+  const counts = [
+    { add: 4, del: 1 },
+    { add: 3, del: 2 },
+  ];
+  let focusedIdx = 0;
+
+  function renderDiffState() {
+    let add = 0;
+    let del = 0;
+    hunks.forEach((h, i) => {
+      h.classList.toggle('is-focused', i === focusedIdx);
+      h.classList.toggle('is-staged', state[i].staged);
+      h.hidden = state[i].reverted;
+      if (!state[i].reverted && !state[i].staged) {
+        add += counts[i].add;
+        del += counts[i].del;
+      }
+      const stageBtn = h.querySelector<HTMLButtonElement>('[data-action="stage"]');
+      if (stageBtn) {
+        stageBtn.textContent = state[i].staged ? '↺ 取消暂存' : '✓ 暂存块';
+        stageBtn.classList.toggle('is-active', state[i].staged);
+      }
+    });
+    if (diffStats) {
+      diffStats.innerHTML = `<span class="stat-add">+${add}</span> <span class="stat-del">-${del}</span>`;
+    }
+  }
+
+  document.getElementById('diff-prev')?.addEventListener('click', () => {
+    focusedIdx = (focusedIdx - 1 + hunks.length) % hunks.length;
+    renderDiffState();
+  });
+  document.getElementById('diff-next')?.addEventListener('click', () => {
+    focusedIdx = (focusedIdx + 1) % hunks.length;
+    renderDiffState();
+  });
+  btnSplit?.addEventListener('click', () => {
+    grids.forEach((g) => g.classList.remove('is-unified'));
+    btnSplit.classList.add('is-active');
+    btnUnified?.classList.remove('is-active');
+  });
+  btnUnified?.addEventListener('click', () => {
+    grids.forEach((g) => g.classList.add('is-unified'));
+    btnUnified.classList.add('is-active');
+    btnSplit?.classList.remove('is-active');
+  });
+  document.getElementById('diff-reset')?.addEventListener('click', () => {
+    state.forEach((s) => {
+      s.staged = false;
+      s.reverted = false;
+    });
+    focusedIdx = 0;
+    renderDiffState();
+  });
+
+  document.getElementById('diff-body')?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-action]');
+    if (!btn) return;
+    const idx = Number(btn.dataset.hunk);
+    if (Number.isNaN(idx)) return;
+    if (btn.dataset.action === 'stage') state[idx].staged = !state[idx].staged;
+    if (btn.dataset.action === 'revert') state[idx].reverted = true;
+    renderDiffState();
+  });
+
+  renderDiffState();
+</script>
