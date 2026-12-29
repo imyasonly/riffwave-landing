@@ -10,33 +10,39 @@ const crates = [
   },
   {
     name: 'core-git',
-    title: 'Rebased + Winc 级 Git 工作台',
-    desc: '左侧合并分支/引用与提交图谱，右侧左右分栏 Diff 为绝对主视图，兼容本机 SSH/GPG/Hooks 并守住 Option Injection 安全防线。',
-    highlight: '差异上下箭头跳转与块级替换/应用、3-Way 冲突合并、交互式变基、Worktree 隔离与零污染 Shadow Checkpoints。',
+    title: '专业级多仓库 Git 工作台',
+    desc: '单目录多 Git 仓库自动发现与切换，左侧分支/引用树联动右侧自研分栏 Diff 主视图，兼容本机 SSH/GPG/Hooks 并守住 Option Injection 安全防线。',
+    highlight: '差异上下箭头跳转、块级替换/应用、3-Way 冲突合并、交互式变基、Worktree 隔离与零污染 Shadow Checkpoints。',
   },
   {
     name: 'core-code',
-    title: 'Monaco 一体化编辑与 10MB+ 大文件索引',
-    desc: '文件树与全文搜索合一、阅读器与编辑器统一，集成 Monaco 编辑器、富预览、符号解析与 Quick Open，告别在多软件间切来切去。',
+    title: '自研 RiffDiffView 与 10MB+ 大文件索引',
+    desc: '文件树与全文搜索合一，集成 Monaco 编辑器、自研支持右侧直接编辑的 RiffDiffView 分栏比对、富预览、符号解析与 Quick Open。',
     highlight: '100% Safe Rust 64KB 分块索引无 mmap 崩溃风险，默认 IDEA 风格可自定义快捷键，支持系统右键打开 141 种文件格式。',
   },
   {
+    name: 'core-db',
+    title: '纯 Rust 多引擎数据库工作台与 MCP',
+    desc: '原生驱动覆盖 PostgreSQL、MySQL、MariaDB、SQLite、MSSQL、ClickHouse、Redis 与 MongoDB，告别沉重跨平台数据库客户端。',
+    highlight: '可视化建表、ER 关系图、执行计划解析、大字段检视器、SQL 护栏、哈希链审计日志与独立 DB MCP Server。',
+  },
+  {
     name: 'core-ops',
-    title: '纯 Rust SSH / SFTP 与一键发布',
-    desc: '基于 russh + russh-sftp 构建零 OpenSSL 外部依赖远程引擎，把本地开发和自有服务器上线之间的最后一公里彻底打通。',
-    highlight: '无侵入 /proc 与 Docker 实时监控探针、双栏 SFTP、发布配方一键部署与危险路径守卫，报错日志直连 AI。',
+    title: '纯 Rust SSH / SFTP 与企业级 Ops MCP',
+    desc: '基于 russh + russh-sftp 构建零 OpenSSL 外部依赖远程引擎，支持跳板机链路、隧道转发、PPK 密钥与双栏 SFTP。',
+    highlight: '无侵入 /proc 与 Docker 实时监控探针、发布配方一键部署、命令护栏与独立 Ops MCP Server，报错日志直连 AI。',
   },
   {
     name: 'core-http',
     title: 'Git 友好的本地 API 调试器',
     desc: '原生 reqwest / WebSocket 发包无跨域限制，告别 1GB 内存且强制云登录的臃肿调试客户端。',
-    highlight: '明文 .riffwave/api/*.toml 集合随仓库版本化，支持多框架路由自动发现、环境变量插值与 500 响应一键回传 AI。',
+    highlight: '明文 .riffwave/api/*.toml 集合随仓库版本化，支持多框架路由自动发现、批量断言、环境变量插值与 500 响应一键回传 AI。',
   },
   {
     name: 'core-bridge',
     title: '统一诊断上下文总线（核心灵魂）',
-    desc: '将 Git 合并冲突、HTTP 异常响应与远程服务器报错日志抽象为强类型 DiagnosticContext，一键路由进活跃 AI Agent。',
-    highlight: '彻底告别在四五个窗口间来回复制粘贴报错，真正跑通“写 → 测 → 发 → 修”一体化闭环。',
+    desc: '将 Git 合并冲突、HTTP 异常响应、数据库报错与远程服务器日志抽象为强类型 DiagnosticContext，一键路由进活跃 AI Agent。',
+    highlight: '彻底告别在四五个窗口间来回复制粘贴报错，真正跑通“写 → 测 → 查库 → 发 → 修”一体化闭环。',
   },
 ];
 
@@ -59,22 +65,22 @@ const screenshots = [
   },
   {
     id: 'code-diff',
-    title: 'Code & Diff · Monaco 读写一体与大文件预览',
-    desc: '合并文件树与全文搜索，支持状态记忆、Quick Open、富预览与 IDEA 风格自定义快捷键，Rust 驱动大文件毫秒级浏览。',
+    title: 'Code & Diff · 自研 RiffDiffView 与大文件预览',
+    desc: '合并文件树与全文搜索，支持状态记忆、Quick Open、富预览与右侧直接编辑分栏 Diff，Rust 驱动大文件毫秒级浏览。',
     src: '/images/v02/code-diff.png',
     alt: 'RiffWave Code & Diff 最新界面截图',
   },
   {
     id: 'git-pro',
-    title: 'Git Pro · 分支图谱与分栏 Diff',
-    desc: '结合 Rebased 与 Winc 优点：左侧分支与提交历史联动右侧左右分栏 Diff，自带差异上下跳转、块替换与工作区直改提交。',
+    title: 'Git Pro · 多仓库分支图谱与分栏 Diff',
+    desc: '左侧分支树与提交历史联动右侧自研分栏 Diff，自带差异上下跳转、块级替换与工作区直改提交。',
     src: '/images/v02/git-pro.png',
     alt: 'RiffWave Git Pro 最新界面截图',
   },
   {
     id: 'deploy-ops',
-    title: 'Deploy & Ops · 纯 Rust SSH 监控与发布',
-    desc: '零外部 OpenSSL 依赖，无侵入采集 CPU/内存/磁盘与 Docker 状态，双栏 SFTP 与发布配方一键上线。',
+    title: 'Deploy & Ops · 纯 Rust SSH 监控与 MCP',
+    desc: '零外部 OpenSSL 依赖，无侵入采集 CPU/内存/磁盘与 Docker 状态，内置双栏 SFTP、跳板机隧道与企业级 Ops MCP Server。',
     src: '/images/v02/deploy-ops.png',
     alt: 'RiffWave Deploy & Ops 最新界面截图',
   },
@@ -103,15 +109,15 @@ const ecosystem = [
     url: 'https://blog.riffwave.top',
     status: '连载中',
     tagline: 'Build in Public 工程笔记',
-    desc: '持续更新 RiffWave 桌面工作台的 Rust 架构设计、DSH/Winc/Rebased 重构实录、安全护盾与 Windows/macOS 系统级工程笔记。',
+    desc: '持续更新 RiffWave 桌面工作台的 Rust 架构设计、自研 Diff 引擎、多引擎数据库、安装更新与系统级工程笔记。',
   },
   {
-    name: 'RiffWave Workbench（开源桌面端）',
+    name: 'RiffWave Workbench（GPL-3.0-or-later 开源）',
     domain: 'github.com/imyasonly/riffwave',
     url: 'https://github.com/imyasonly/riffwave',
-    status: '持续迭代中',
+    status: 'v0.2.0 已开源',
     tagline: 'Rust + Tauri v2 原生开发发布工作台',
-    desc: '融合 Native Agent + 智能护盾、Monaco 代码工作台、Rebased+Winc 级 Git、API 调试、纯 Rust SSH/SFTP 与右键 141 种格式打开。',
+    desc: '融合 Native Agent、RiffDiffView 代码工作台、多仓库 Git、多引擎 DB Studio、API 调试与纯 Rust SSH/SFTP 运维。',
   },
 ];
 
@@ -120,75 +126,75 @@ const stages = [
     stage: 'Stage 0',
     status: '已上线',
     statusTone: 'done',
-    title: '个人技术中心 + 六大 Safe Rust Workspace 骨架',
-    desc: '已上线 riffwave.top 官网与 blog.riffwave.top 个人技术中心，打通多仓独立管理基座。',
+    title: '个人技术中心 + Safe Rust Workspace 骨架',
+    desc: '上线 riffwave.top 官网与 blog.riffwave.top 个人技术中心，打通多仓独立管理基座。',
   },
   {
     stage: 'Stage 1 · v0.1',
     status: '已完成',
     statusTone: 'done',
-    title: '六大 Safe Rust 内核 + 50 项真实 IPC 桌面工作台',
-    desc: '6 大独立 Rust 内核（零 unsafe、73/73 自动化单测全过、0 Clippy 警告）与 50 项真实 Tauri v2 IPC 全部落地。',
+    title: '六大 Safe Rust 内核 + 原生 Tauri v2 工作台',
+    desc: '独立 Rust 内核（零 unsafe）与全套桌面 IPC 全部落地，并补齐中英双语、启动闪屏与系统托盘同步。',
   },
   {
-    stage: 'Stage 2 · 12/22-23',
-    status: '已推送 main',
-    statusTone: 'beta',
-    title: 'Native Agent / 智能护盾 / Monaco / 新 Git 布局 / 奶黄新品牌 / 右键关联',
-    desc: '对标 DSH、Winc 与 Rebased 完成全面重构：新增 ACP、MCP/Skills 插件、Key 级熔断与跨 SSE 可逆脱敏、6 套自定义图标、141 种格式单源化右键关联（Commit da1d935）。',
+    stage: 'Stage 2 · 12/25-28',
+    status: '已完成',
+    statusTone: 'done',
+    title: 'core-db 多引擎数据库、Ops/DB MCP 与自研 RiffDiffView',
+    desc: '新增 8 引擎数据库模块与独立 MCP Server、企业级 SSH 跳板机/隧道/审计日志，并自研支持右侧直接编辑的分栏 Diff 引擎。',
   },
   {
-    stage: 'Stage 3 · 规划中',
-    status: '规划中',
-    statusTone: 'planned',
-    title: '签名安装包自动更新 + MCP 生态与多 Agent 协作',
-    desc: '补齐 Windows / macOS / Linux 自动化签名发布与更新通道，继续深化团队配方复用与多 Agent 并行编排。',
+    stage: 'Stage 3 · v0.2.0',
+    status: '已上线',
+    statusTone: 'done',
+    title: 'GPL-3.0-or-later 正式开源 · 安装器优化 · 应用内自动更新',
+    desc: '源码正式公开至 GitHub；全面升级 NSIS（简中/英/繁中 + 品牌视觉 + 文件夹右键菜单）与 WiX MSI 安装器，内置双源校验应用内更新器。',
   },
 ];
 ---
 
 <Layout
-  title="RiffWave — 面向现代开发者与 Vibe Coder 的原生 Rust 开发发布工作台"
-  description="基于 Tauri v2 与六大独立 Safe Rust Core 构建：融合 Native Agent 与智能护盾、Monaco 一体化代码编辑、Rebased+Winc 级 Git、API 调试、纯 Rust SSH/SFTP 与 141 种格式右键打开。"
+  title="RiffWave — 开源原生 Rust 开发、数据库与发布工作台"
+  description="RiffWave（GPL-3.0-or-later）：基于 Tauri v2 与七大独立 Safe Rust Core 构建，融合 Native Agent、自研 RiffDiffView、多仓库 Git、8 引擎数据库、API 调试与纯 Rust SSH/SFTP 运维。"
 >
   <section class="hero">
     <div class="container">
       <div class="hero-copy">
         <span class="eyebrow">
           <span class="dot-live" aria-hidden="true"></span>
-          Build in Public · 2026-12-23 重大重构已推送 main
+          Open Source · GPL-3.0-or-later · v0.2.0 正式开源发布
         </span>
         <h1>
           Riff with AI.<br />
-          <span class="gradient-text">一站式打通开发、测试与服务器上线。</span>
+          <span class="gradient-text">一站式打通开发、数据库与服务器上线。</span>
         </h1>
         <p class="lead">
-          不用在 VS Code、终端、本地代理、Git 客户端、Postman 和 SSH 工具之间来回切换。
-          RiffWave 用 <strong>Rust + Tauri v2</strong> 将 Native Agent 智能护盾、Monaco 编辑、Rebased+Winc 级 Git 与纯 Rust 运维闭环合二为一。
+          不用在 VS Code、终端、数据库客户端、Git 工具、Postman 和 SSH 之间来回切换。
+          RiffWave 用 <strong>Rust + Tauri v2</strong> 将 Native Agent 安全护盾、自研 <strong>RiffDiffView</strong>、多仓库 Git、8 引擎 DB Studio 与纯 Rust 运维闭环合二为一。
         </p>
         <div class="hero-actions">
-          <a href="https://blog.riffwave.top" class="btn btn-primary">阅读最新开发实录</a>
-          <a href="#screenshots" class="btn">查看最新界面</a>
-          <a href="https://github.com/imyasonly/riffwave" class="btn" rel="noopener noreferrer">GitHub 仓库</a>
+          <a href="#download" class="btn btn-primary" id="hero-download-btn">下载 v0.2.0 (Windows)</a>
+          <a href="https://github.com/imyasonly/riffwave" class="btn" rel="noopener noreferrer">GitHub 开源仓库</a>
+          <a href="https://blog.riffwave.top" class="btn">开发实录</a>
         </div>
       </div>
 
       <ul class="metrics-strip" role="list">
         <li class="metric-card">
-          <strong>6 Crates</strong>
+          <strong>7 Crates</strong>
           <span>完全解耦的 Safe Rust 核心（0 unsafe）</span>
         </li>
         <li class="metric-card">
+          <strong>GPL-3.0</strong>
+          <span>GPL-3.0-or-later 协议正式开源</span>
+        </li>
+        <li class="metric-card">
           <strong>141 Formats</strong>
-          <span>单源化右键关联打开（editor / viewer）</span>
+          <span>单源化右键关联打开（零侵入 HKCU）</span>
         </li>
         <li class="metric-card">
-          <strong>Guard Shield</strong>
-          <span>Key 级熔断与跨 SSE 可逆隐私脱敏</span>
-        </li>
-        <li class="metric-card">
-          <strong>6 Icon Themes</strong>
-          <span>全新浅金奶黄 Blonde 等可自定义图标</span>
+          <strong>Auto-Update</strong>
+          <span>双源清单 + 流式 SHA-256 校验升级</span>
         </li>
       </ul>
 
@@ -204,14 +210,14 @@ const stages = [
             <button type="button" class="wb-tab" role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" tabindex="-1">
               Code &amp; Diff
             </button>
-            <button type="button" class="wb-tab" role="tab" id="tab-git" aria-selected="false" aria-controls="panel-git" tabindex="-1">
-              Git Pro
+            <button type="button" class="wb-tab" role="tab" id="tab-db" aria-selected="false" aria-controls="panel-db" tabindex="-1">
+              DB Studio
             </button>
             <button type="button" class="wb-tab" role="tab" id="tab-ops" aria-selected="false" aria-controls="panel-ops" tabindex="-1">
               Deploy &amp; Ops
             </button>
           </div>
-          <span class="wb-badge">Unified Workbench · Commit da1d935</span>
+          <span class="wb-badge">RiffWave v0.2.0 · GPL-3.0-or-later</span>
         </div>
 
         <div class="wb-panel" role="tabpanel" id="panel-harness" aria-labelledby="tab-harness">
@@ -234,37 +240,35 @@ Privacy:   SecretRedactor <-> StreamRestorer ({{RW_SECRET_*}})`}</pre>
 
         <div class="wb-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
           <div class="wb-pane">
-            <h3>core-code · Monaco 一体化 &amp; 141 种格式</h3>
-            <pre>{`Editor:    Monaco Code & Diff + Rich Preview Pane
-Search:    Tree + Find in Files 合并（含折叠记忆）
-Keymap:    IDEA 默认键位，全面支持自定义快捷键
+            <h3>core-code · 自研 RiffDiffView &amp; 141 种格式</h3>
+            <pre>{`Diff:      自研 RiffDiffView（右侧直改 / 不等高 hunk 对齐）
+Editor:    Monaco + 富预览 + 文件树全文搜索合一
+Keymap:    IDEA / VS Code / RiffWave 经典 / Eclipse 可自定义
 Large:     64KB 分块索引（无 mmap，10MB+ 毫秒打开）`}</pre>
           </div>
           <div class="wb-pane">
-            <h3>系统级右键打开关联</h3>
+            <h3>系统级右键打开关联与文件夹菜单</h3>
             <pre>{`Manifest:  src-tauri/open-with-extensions.json (141)
-Windows:   nsis-hooks.nsh 自动同步注册/卸载宏
+Windows:   NSIS 自动同步 OpenWith + 文件夹右键菜单
 macOS:     tauri.macos.conf.json fileAssociations
 Check:     pnpm check:extensions 漂移校验单测 ✓`}</pre>
-            <div class="wb-callout">右键任意 .log / .sql / .json / 源码文件，确认弹窗直接打开。</div>
+            <div class="wb-callout">零侵入 HKCU 注册表，绝不抢占默认文件关联。</div>
           </div>
         </div>
 
-        <div class="wb-panel" role="tabpanel" id="panel-git" aria-labelledby="tab-git" hidden>
+        <div class="wb-panel" role="tabpanel" id="panel-db" aria-labelledby="tab-db" hidden>
           <div class="wb-pane">
-            <h3>core-git · Winc + Rebased 融合布局</h3>
-            <pre>{`TopBar:    分支 / 引用快速切换与筛选
-Left:      分支树 + 提交历史 + 未提交文件直达
-Right:     左右分栏 Diff 为绝对主视图
-Actions:   [↑/↓ 跳转差异]  [←/→ 块级替换采纳]`}</pre>
+            <h3>core-db · 8 大主流引擎纯 Rust 原生支持</h3>
+            <pre>{`SQL:       PostgreSQL · MySQL · MariaDB · SQLite · MSSQL · ClickHouse
+NoSQL:     Redis (Scan/KV/CLI) · MongoDB (Query/Mutate)
+Tools:     可视化建表 · ER 关系图 · 执行计划解析 · 数据导入导出`}</pre>
           </div>
           <div class="wb-pane">
-            <h3>高阶能力 &amp; 零污染快照</h3>
-            <pre>{`Merge:     3-Way 冲突合并 + AI 助手一键解释
-Rebase:    Interactive Rebase + Worktree 并发隔离
-Shadow:    refs/riffwave/checkpoints/* 不污染 HEAD
-Security:  validate_git_arg 全入口拦截 Option Injection`}</pre>
-            <div class="wb-callout">术语大幅瘦身，老手高效、Vibe Coder 一眼看懂。</div>
+            <h3>企业级护栏与 DB MCP Server</h3>
+            <pre>{`Guard:     只读模式 / DDL 拦截 / 最大行数限制
+Audit:     并发安全的 SHA-256 哈希链审计日志
+MCP:       支持 stdio / Streamable HTTP 暴露给外部 AI 代理`}</pre>
+            <div class="wb-callout">查询报错一键打包 DiagnosticContext 直达 AI 修复。</div>
           </div>
         </div>
 
@@ -273,8 +277,8 @@ Security:  validate_git_arg 全入口拦截 Option Injection`}</pre>
             <h3>core-ops · 纯 Rust SSH / SFTP &amp; API Lab</h3>
             <pre>{`Host:   prod-server via russh (零 OpenSSL 依赖)
 Probe:  /proc + Docker 实时监控（无侵入采集）
-SFTP:   双栏传输 + 危险路径守卫
-API:    .riffwave/api/*.toml 随 Git 版本化`}</pre>
+SFTP:   双栏传输 + 跳板机 / 隧道转发 + PPK v2/v3
+MCP:    独立 Ops MCP Server (Bearer / OAuth JWKS)`}</pre>
           </div>
           <div class="wb-pane">
             <h3>异常诊断直通 AI Studio</h3>
@@ -289,13 +293,100 @@ API:    .riffwave/api/*.toml 随 Git 版本化`}</pre>
     </div>
   </section>
 
+  <section id="download" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Download · <span id="dl-version-label">v0.2.0</span> 正式发布</span>
+        <h2>立即下载 RiffWave 桌面端</h2>
+        <p>
+          支持应用内自动检查更新与校验升级。主站提供高速直链下载，同时提供 GitHub Releases 备用镜像与 SHA-256 校验值。
+        </p>
+      </div>
+
+      <ul class="download-grid" role="list">
+        <li class="download-card is-recommended">
+          <div class="download-meta">
+            <span class="download-badge">推荐 · Windows x64</span>
+            <span id="dl-nsis-size">NSIS · 18.1 MB</span>
+          </div>
+          <h3>Windows 安装版（NSIS）</h3>
+          <p>
+            当前用户免管理员（零 UAC）安装，自动适配简体中文 / English / 繁體中文，集成文件夹右键菜单、141 种格式打开方式与一键应用内自动升级。
+          </p>
+          <div class="download-hash" id="dl-nsis-hash">SHA-256：c21160d1c2f2e0655b388b96…</div>
+          <div class="download-actions">
+            <a
+              id="dl-nsis-cdn"
+              href="https://riffwave.top/releases/v0.2.0/RiffWave_0.2.0_x64-setup.exe"
+              class="btn btn-primary"
+            >高速直链下载 (.exe)</a>
+            <a
+              id="dl-nsis-gh"
+              href="https://github.com/imyasonly/riffwave/releases/download/v0.2.0/RiffWave_0.2.0_x64-setup.exe"
+              class="btn"
+              rel="noopener noreferrer"
+            >GitHub 镜像</a>
+          </div>
+        </li>
+
+        <li class="download-card">
+          <div class="download-meta">
+            <span class="download-badge download-badge-neutral">企业部署 · Windows x64</span>
+            <span id="dl-msi-size">MSI · 23.9 MB</span>
+          </div>
+          <h3>Windows 企业安装版（MSI）</h3>
+          <p>
+            标准 WiX Windows Installer 安装包，固定 UpgradeCode 支持平滑覆盖升级与组策略静默分发，同样支持应用内检查更新。
+          </p>
+          <div class="download-hash" id="dl-msi-hash">SHA-256：47595bc7ae6c6495c82ae28d…</div>
+          <div class="download-actions">
+            <a
+              id="dl-msi-cdn"
+              href="https://riffwave.top/releases/v0.2.0/RiffWave_0.2.0_x64_en-US.msi"
+              class="btn"
+            >高速直链下载 (.msi)</a>
+            <a
+              id="dl-msi-gh"
+              href="https://github.com/imyasonly/riffwave/releases/download/v0.2.0/RiffWave_0.2.0_x64_en-US.msi"
+              class="btn"
+              rel="noopener noreferrer"
+            >GitHub 镜像</a>
+          </div>
+        </li>
+
+        <li class="download-card">
+          <div class="download-meta">
+            <span class="download-badge download-badge-neutral">开源源码 · 跨平台</span>
+            <span>GPL-3.0-or-later</span>
+          </div>
+          <h3>macOS / Linux 与源码构建</h3>
+          <p>
+            前往 GitHub Releases 获取历史版本、校验清单（SHA256SUMS.txt），或拉取完整开源仓库在本地通过 <code>pnpm tauri build</code> 自行编译。
+          </p>
+          <div class="download-actions">
+            <a
+              href="https://github.com/imyasonly/riffwave/releases"
+              class="btn"
+              rel="noopener noreferrer"
+            >GitHub Releases</a>
+            <a
+              href="https://github.com/imyasonly/riffwave"
+              class="btn"
+              rel="noopener noreferrer"
+            >查看源码</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section id="screenshots" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Live Workbench · 最新实机界面</span>
-        <h2>全新视觉秩序，一体化沉浸式工程体验</h2>
+        <span class="eyebrow">Live Workbench · 实机界面</span>
+        <h2>克制精确的视觉秩序，沉浸式全栈工程体验</h2>
         <p>
-          告别眼花缭乱的面板堆砌与割裂的双模式开关，重新梳理字阶、留白、对比度与动效，直达日常高频操作。
+          内置四套精心校准的主题（玄曜石墨 / 暖纸编辑 / 精密白瓷 / 战术终端），高频核心模块可按需自由开关与单模块专注。
         </p>
       </div>
 
@@ -321,7 +412,7 @@ API:    .riffwave/api/*.toml 随 Git 版本化`}</pre>
         <span class="eyebrow">Brand Refresh · 6 Custom App Icons</span>
         <h2>全新浅金奶黄主图标，附带 6 套可自定义主题</h2>
         <p>
-          超椭圆丝滑连续倒圆角与节奏波形柱设计，默认 Blonde 浅金奶黄，可在桌面端设置中心随心切换其余 5 套配色。
+          超椭圆丝滑连续倒圆角与拨片波形柱设计，默认 Blonde 浅金奶黄，可在设置中心一键切换并同步至窗口、任务栏、托盘与快捷方式。
         </p>
       </div>
 
@@ -340,10 +431,10 @@ API:    .riffwave/api/*.toml 随 Git 版本化`}</pre>
   <section id="modules" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Architecture · 6 Decoupled Safe Rust Crates</span>
+        <span class="eyebrow">Architecture · 7 Decoupled Safe Rust Crates</span>
         <h2>专业级内核，清爽统一的一体化体验</h2>
         <p>
-          所有重活沉淀为可独立编译、可单测的纯 Safe Rust Workspace 模块，取消割裂的双模式开关，把复杂留给内核、把顺手留给用户。
+          所有重活沉淀为可独立编译、可单测的纯 Safe Rust Workspace 模块（<code>unsafe_code = "forbid"</code>），把复杂留给内核、把顺手留给用户。
         </p>
       </div>
 
@@ -423,14 +514,15 @@ API:    .riffwave/api/*.toml 随 Git 版本化`}</pre>
     <div class="container">
       <div class="cta-box">
         <div>
-          <h2>跟随 RiffWave 持续迭代的每一步</h2>
+          <h2>开源开放，欢迎 Star 与共同构建</h2>
           <p>
-            我在 <strong>blog.riffwave.top</strong> 持续更新 12-22 与 12-23 等每日开发实录、Rust 底层踩坑与开源进展。
+            RiffWave 已以 <strong>GPL-3.0-or-later</strong> 协议正式开源，完整架构复盘与开发实录持续更新在 <strong>blog.riffwave.top</strong>。
           </p>
         </div>
         <div class="hero-actions">
-          <a href="https://blog.riffwave.top" class="btn btn-primary">进入个人技术博客</a>
+          <a href="#download" class="btn btn-primary">下载 v0.2.0</a>
           <a href="https://github.com/imyasonly/riffwave" class="btn" rel="noopener noreferrer">Star on GitHub</a>
+          <a href="https://blog.riffwave.top" class="btn">阅读技术博客</a>
         </div>
       </div>
     </div>
@@ -462,5 +554,43 @@ API:    .riffwave/api/*.toml 随 Git 版本化`}</pre>
         nextTab.focus();
       });
     });
+
+    // Progressive enhancement: hydrate latest release links, sizes & SHA-256 from CDN manifest
+    fetch('/releases/latest.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || !data.version || !data.platforms) return;
+        const tag = data.tagName || `v${data.version}`;
+        const verLabel = document.getElementById('dl-version-label');
+        const heroBtn = document.getElementById('hero-download-btn');
+        if (verLabel) verLabel.textContent = tag;
+        if (heroBtn) heroBtn.textContent = `下载 ${tag} (Windows)`;
+
+        const fmtSize = (n: number) => `${(n / (1024 * 1024)).toFixed(1)} MB`;
+        const nsis = data.platforms['windows-x86_64-nsis'];
+        if (nsis) {
+          const cdn = document.getElementById('dl-nsis-cdn') as HTMLAnchorElement | null;
+          const gh = document.getElementById('dl-nsis-gh') as HTMLAnchorElement | null;
+          const size = document.getElementById('dl-nsis-size');
+          const hash = document.getElementById('dl-nsis-hash');
+          if (cdn && nsis.url) cdn.href = nsis.url;
+          if (gh && nsis.mirrorUrl) gh.href = nsis.mirrorUrl;
+          if (size && nsis.size) size.textContent = `NSIS · ${fmtSize(nsis.size)}`;
+          if (hash && nsis.sha256) hash.textContent = `SHA-256：${nsis.sha256.slice(0, 24)}…`;
+        }
+
+        const msi = data.platforms['windows-x86_64-msi'];
+        if (msi) {
+          const cdn = document.getElementById('dl-msi-cdn') as HTMLAnchorElement | null;
+          const gh = document.getElementById('dl-msi-gh') as HTMLAnchorElement | null;
+          const size = document.getElementById('dl-msi-size');
+          const hash = document.getElementById('dl-msi-hash');
+          if (cdn && msi.url) cdn.href = msi.url;
+          if (gh && msi.mirrorUrl) gh.href = msi.mirrorUrl;
+          if (size && msi.size) size.textContent = `MSI · ${fmtSize(msi.size)}`;
+          if (hash && msi.sha256) hash.textContent = `SHA-256：${msi.sha256.slice(0, 24)}…`;
+        }
+      })
+      .catch(() => undefined);
   </script>
 </Layout>

@@ -842,6 +842,96 @@
     color: var(--accent-wave);
   }
 
+  /* Download section */
+  .download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .download-card {
+    padding: 1.45rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: border-color 150ms ease, transform 150ms ease;
+
+    &:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    &.is-recommended {
+      border-color: color-mix(in srgb, var(--accent-rust) 52%, transparent);
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--accent-rust-soft) 75%, var(--bg-surface)) 0%,
+        var(--bg-surface) 60%
+      );
+    }
+
+    h3 {
+      font-size: 1.12rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+  }
+
+  .download-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+
+  .download-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--accent-rust-soft);
+    color: var(--accent-rust);
+  }
+
+  .download-badge-neutral {
+    background-color: var(--accent-wave-soft);
+    color: var(--accent-wave);
+  }
+
+  .download-actions {
+    margin-block-start: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    padding-block-start: 0.4rem;
+  }
+
+  .download-hash {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    word-break: break-all;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.4rem;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
+
   .cta-box {
     padding: clamp(1.75rem, 4vw, 2.75rem);
     border-radius: var(--radius-lg);
