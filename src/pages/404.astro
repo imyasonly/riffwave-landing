@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="页面未找到 (404) · RiffWave"
+  description="你访问的页面不存在或已迁移，请返回 RiffWave 官网首页继续浏览。"
+>
+  <section class="section" style="padding-block: clamp(5rem, 12vw, 9rem);">
+    <div class="container" style="max-inline-size: 38rem; text-align: center;">
+      <span class="eyebrow">404 · Not Found</span>
+      <h1 style="margin-block: 0.9rem; font-size: clamp(1.9rem, 4vw, 2.8rem);">这个页面不在波段里</h1>
+      <p style="color: var(--text-secondary); margin-block-end: 1.8rem;">
+        链接可能已更新或输入有误。你可以返回官网首页，或直接前往下载区与开源仓库。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+        <a href="/" class="btn btn-beam">返回 RiffWave 首页</a>
+        <a href="/#download" class="btn">前往下载 v0.2.0</a>
+        <a href="https://blog.riffwave.top" class="btn">技术博客</a>
+      </div>
+    </div>
+  </section>
+</Layout>

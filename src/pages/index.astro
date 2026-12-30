@@ -7,51 +7,74 @@ const crates = [
   {
     name: 'core-harness',
     wide: true,
-    title: 'Native Agent · 安全护盾 · 多 CLI 协议网关',
+    title: 'Native Agent · 可逆隐私护盾 · 多 CLI 协议网关',
     desc: '内置 Native Agent 读写改执行循环、ACP 协议与 MCP / Skills / Connectors 插件体系；内嵌本地协议网关，统一驱动 Claude Code、Codex 与 WorkBuddy。',
-    highlight: 'Key 级 FNV-1a 指纹熔断冷却、401/402/429 错误分类与跨 SSE 可逆隐私脱敏（{{RW_SECRET_*}}），支持 AI 一键生成启动脚本。',
+    highlight: 'Key 级 FNV-1a 熔断与 401/402/429 分类、跨 SSE 可逆脱敏（{{RW_SECRET_*}}）、DNS 解析级 SSRF 防护与回环 Host/Origin 隔离。',
+  },
+  {
+    name: 'core-db',
+    wide: true,
+    title: 'Navicat 级 8 引擎数据库套件与 DB MCP',
+    desc: '纯 Rust 原生支持 PostgreSQL、MySQL、MariaDB、SQLite、MSSQL、ClickHouse、Redis 与 MongoDB；内置可视化表设计器、交互式 ER 图（拖拽/自动布局/外键连线/导出）、SQL 转储、Schema 对比与建库向导。',
+    highlight: '方言感知 SQL 护栏（拦截无 WHERE 写删、条件注释、INTO OUTFILE、EXPLAIN ANALYZE 写操作与 Redis Lua 提权）、哈希链审计与独立 DB MCP Server。',
   },
   {
     name: 'core-code',
     wide: true,
-    title: '自研 RiffDiffView 与 10MB+ 大文件分块索引',
-    desc: '文件树与全文搜索合一，集成 Monaco 编辑器、支持右侧直接编辑的 RiffDiffView 分栏比对、富预览、符号提取与 Quick Open。',
-    highlight: '100% Safe Rust 64KB 分块索引无 mmap 崩溃风险，默认 IDEA 风格可自定义快捷键，支持系统右键打开 141 种格式。',
-  },
-  {
-    name: 'core-git',
-    wide: false,
-    title: '多仓库专业 Git 引擎',
-    desc: '单目录多仓库自动发现与切换，分支图谱、3-Way 合并、交互式变基、Worktree 隔离与 Shadow Checkpoints。',
-    highlight: '全入口拦截 Option Injection，兼容本机 SSH/GPG/Hooks。',
-  },
-  {
-    name: 'core-db',
-    wide: false,
-    title: '8 引擎纯 Rust 数据库与 MCP',
-    desc: '原生支持 PostgreSQL、MySQL、MariaDB、SQLite、MSSQL、ClickHouse、Redis 与 MongoDB。',
-    highlight: 'ER 图、执行计划、SQL 护栏、哈希链审计与独立 DB MCP Server。',
+    title: '自研双模式 RiffDiffView · 富预览 · 大文件引擎',
+    desc: '文件树、多仓 Git 状态与全文搜索合一；集成 Monaco 编辑器、支持 Aligned / Compact 双模式与右侧实时编辑的 RiffDiffView，以及 Markdown / SQL / CSV / 图片 / Hex 富预览。',
+    highlight: '100% Safe Rust 64KB 分块索引无 mmap 崩溃风险，Shiki Core 极速按需高亮，支持 IDEA 快捷键与系统右键打开 141 种格式。',
   },
   {
     name: 'core-ops',
-    wide: false,
-    title: '纯 Rust SSH / SFTP 与 Ops MCP',
-    desc: '基于 russh 零 OpenSSL 外部依赖，支持跳板机链路、端口隧道、PPK v2/v3、容器监控与双栏 SFTP。',
-    highlight: '内置独立 Ops MCP Server（Bearer / OAuth JWKS）与发布配方。',
+    wide: true,
+    title: '纯 Rust SSH / SFTP 目录联动与 Ops MCP',
+    desc: '基于 russh 零 OpenSSL 外部依赖；SSH 终端与 SFTP 双栏一体化并支持 OSC 7 / 提示符 CWD 自动同步，内置 Monaco 远程文件编辑器与二进制/图片/Hex 预览。',
+    highlight: '多跳跳板机、本地/动态 SOCKS5 隧道、PPK v2/v3、Docker 容器监控、发布配方与 Fail-Closed 企业级 Ops MCP Server（Bearer / OAuth JWKS）。',
+  },
+  {
+    name: 'core-git',
+    wide: true,
+    title: '多仓库专业 Git 引擎与安全检查点',
+    desc: '单目录多仓库自动发现与切换，底部一体化 Git 面板集成提交图谱、工作区变更树、3-Way 合并、交互式变基、Worktree 隔离与 AI 改前 Shadow Checkpoints。',
+    highlight: '全入口参数隔离拦截 Option Injection，原生兼容本机 SSH / GPG / Git Hooks。',
   },
   {
     name: 'core-http',
-    wide: false,
-    title: 'Git 友好的本地 API 调试器',
-    desc: '原生 reqwest / WebSocket 发包无跨域限制，明文 .riffwave/api/*.toml 集合随仓库版本化。',
-    highlight: '多框架路由自动发现、批量断言与环境变量插值。',
+    wide: true,
+    title: 'Tree-sitter 多框架路由发现与本地 API 调试',
+    desc: '原生 reqwest / WebSocket 发包无跨域限制，明文 .riffwave/api/*.toml 集合随 Git 版本化；增量扫描 Actix-web、ASP.NET Core、Django、Express、FastAPI、Gin、Spring Boot 等路由。',
+    highlight: '参数与响应模型悬停检视、环境隔离 Session Bearer、批量断言测试与 cURL 一键互转。',
   },
   {
     name: 'core-bridge',
-    wide: true,
+    spanClass: 'is-full',
     title: '统一诊断上下文总线（核心灵魂）',
-    desc: '将 Git 合并冲突、HTTP 5xx 响应、SQL 查询报错与远程服务器异常日志抽象为强类型 DiagnosticContext，一键路由进活跃 AI Agent，彻底告别在四五个窗口间来回复制粘贴报错。',
-    highlight: '真正跑通“写 → 测 → 查库 → 发 → 修”一站式本地闭环。',
+    desc: '将 Git 合并冲突、HTTP 5xx 响应、SQL 查询报错与远程服务器/容器异常日志抽象为强类型 DiagnosticContext，一键路由进活跃 AI Agent，彻底告别在四五个窗口间来回复制粘贴报错。',
+    highlight: '与全栈安全基线（显式 Tauri CSP、0 unsafe、锁定流式 SHA-256 更新）协同，真正跑通“写 → 测 → 查库 → 发 → 修”一站式本地闭环。',
+  },
+];
+
+const securityPillars = [
+  {
+    tag: 'Memory & CSP',
+    title: '0 unsafe 内核 + 显式桌面 CSP',
+    desc: '全工作区强制 unsafe_code = "forbid"，Tauri WebView 启用显式 CSP 白名单；应用内更新器采用锁定文件流 SHA-256 校验，杜绝 TOCTOU 篡改。',
+  },
+  {
+    tag: 'SQL Guardrail',
+    title: '方言级 SQL 与 Redis 安全护栏',
+    desc: '按数据库方言解析引号与注释，拦截 MySQL 条件注释、PG Dollar-Quote 绕过、INTO OUTFILE、EXPLAIN ANALYZE 写操作与 Redis EVAL/LUA 提权。',
+  },
+  {
+    tag: 'Fail-Closed MCP',
+    title: '本地 MCP 强边界与哈希链审计',
+    desc: 'DB / Ops MCP HTTP 服务默认拒绝非法 Host 与 Origin，强制校验 Mcp-Session-Id；SFTP 拦截敏感密钥路径，所有操作写入防篡改哈希链日志。',
+  },
+  {
+    tag: 'Agent & Gateway',
+    title: 'DNS 固定防 SSRF 与可逆脱敏',
+    desc: '本地 AI 网关防 DNS Rebinding / CSRF 并使用常时间令牌比对；Agent 工具内置 DNS 解析级 SSRF 防护、2 MiB 输出上限与跨 SSE 密钥脱敏。',
   },
 ];
 
@@ -66,32 +89,46 @@ const iconThemes = [
 
 const screenshots = [
   {
-    id: 'ai-studio',
-    title: 'AI Studio · Native Agent 与智能护盾',
-    desc: '内置工具调用执行流、ACP 多 Agent 切换、插件/连接器与可逆隐私脱敏护盾，AI 动手前自动打安全快照。',
-    src: '/images/v02/ai-studio.png',
-    alt: 'RiffWave AI Studio 最新界面截图',
+    id: 'db-studio',
+    title: 'DB Studio · 交互式 ER 图与 8 引擎数据库套件',
+    desc: '纯 Rust 原生连接 8 大数据库，提供外键贝塞尔连线 ER 图、自动层级排布、小地图导航、SQL 转储、Schema 对比与独立 DB MCP。',
+    src: '/images/v02/db-studio.png',
+    alt: 'RiffWave DB Studio 交互式 ER 图实机界面截图',
+  },
+  {
+    id: 'db-designer',
+    title: 'DB Studio · Navicat 级可视化表设计器',
+    desc: '可视化配置字段类型、主键、外键、索引与默认值，支持 SQL 实时预览与方言 DDL 一键安全执行。',
+    src: '/images/v02/db-designer.png',
+    alt: 'RiffWave DB Studio 可视化表设计器实机界面截图',
   },
   {
     id: 'code-diff',
-    title: 'Code & Diff · 自研 RiffDiffView 与大文件预览',
-    desc: '合并文件树与全文搜索，支持状态记忆、Quick Open、富预览与右侧直接编辑分栏 Diff，Rust 驱动大文件毫秒级浏览。',
+    title: 'Code & Diff · 自研双模式 RiffDiffView',
+    desc: '支持 Aligned / Compact 右侧直观编辑、词级差异高亮、折叠未改动区、工作区变更树、AI 写说明与 AI 代码审查。',
     src: '/images/v02/code-diff.png',
-    alt: 'RiffWave Code & Diff 最新界面截图',
+    alt: 'RiffWave Code & Diff 自研 RiffDiffView 实机界面截图',
   },
   {
     id: 'git-pro',
-    title: 'Git Pro · 多仓库分支图谱与分栏 Diff',
-    desc: '左侧分支树与提交历史联动右侧自研分栏 Diff，自带差异上下跳转、块级替换与工作区直改提交。',
+    title: 'Git Pro · 底部一体化提交图谱与分栏 Diff',
+    desc: '底部多仓库 Git 面板联动提交历史、文件变更树与上方自研分栏 Diff，支持连续审阅、对比 HEAD、3-Way 合并与交互式变基。',
     src: '/images/v02/git-pro.png',
-    alt: 'RiffWave Git Pro 最新界面截图',
+    alt: 'RiffWave Git Pro 底部一体化提交图谱实机界面截图',
   },
   {
     id: 'deploy-ops',
-    title: 'Deploy & Ops · 纯 Rust SSH 监控与 MCP',
-    desc: '零外部 OpenSSL 依赖，无侵入采集 CPU/内存/磁盘与 Docker 状态，内置双栏 SFTP、跳板机隧道与企业级 Ops MCP Server。',
+    title: 'Deploy & Ops · 纯 Rust SSH 跳板机与发布流水线',
+    desc: '零 OpenSSL 外部依赖，支持多跳跳板机、OSC 7 目录自动同步 SFTP、远程文件编辑器、发布前自动存档与一键滚动发布。',
     src: '/images/v02/deploy-ops.png',
-    alt: 'RiffWave Deploy & Ops 最新界面截图',
+    alt: 'RiffWave Deploy & Ops 发布配方流水线实机界面截图',
+  },
+  {
+    id: 'api-lab',
+    title: 'API Lab · Tree-sitter 多框架路由扫描与调试',
+    desc: '毫秒级增量索引 FastAPI、Express、Actix-web、Gin、Spring Boot 等路由，支持参数/模型检视、批量断言与 .riffwave/api/*.toml 版本化。',
+    src: '/images/v02/api-lab.png',
+    alt: 'RiffWave API Lab 多框架路由扫描实机界面截图',
   },
 ];
 
@@ -150,13 +187,20 @@ const stages = [
     stage: 'Stage 3 · v0.2.0',
     title: 'GPL-3.0-or-later 正式开源 · 安装器优化 · 应用内自动更新',
     desc: '源码正式公开至 GitHub；全面升级 NSIS（简中/英/繁中 + 品牌视觉 + 文件夹右键菜单）与 WiX MSI 安装器，内置双源校验应用内更新器。',
+    badge: '已上线',
+  },
+  {
+    stage: 'Stage 4 · 12/29-30',
+    title: 'Navicat 级 DB Studio · SSH/SFTP 目录联动 · 企业级安全加固',
+    desc: '落地可视化表设计器、交互式 ER 图、SQL 转储、Schema 对比与建库向导；上线 SSH 终端 OSC 7 自动同步 SFTP 与 Monaco 远程文件编辑器；完成 Tauri CSP、方言级 SQL 护栏、Fail-Closed MCP 与 DNS 固定 SSRF 防护。',
+    badge: '已合入主线',
   },
 ];
 ---
 
 <Layout
   title="RiffWave — 开源原生 Rust 开发、数据库与发布工作台"
-  description="RiffWave（GPL-3.0-or-later）：基于 Tauri v2 与七大独立 Safe Rust Core 构建，融合 Native Agent、自研 RiffDiffView、多仓库 Git、8 引擎数据库、API 调试与纯 Rust SSH/SFTP 运维。"
+  description="RiffWave（GPL-3.0-or-later）：基于 Tauri v2 与七大独立 Safe Rust Core 构建，融合 Native Agent 安全护盾、自研双模式 RiffDiffView、多仓库 Git、Navicat 级 8 引擎 DB Studio、Tree-sitter API 调试与纯 Rust SSH/SFTP 联动运维。"
 >
   <section class="hero">
     <div class="hero-ambient" aria-hidden="true">
@@ -178,7 +222,7 @@ const stages = [
 
         <p class="lead">
           基于 <strong>Rust + Tauri v2</strong> 与七大纯 Safe Rust 内核打造：
-          把 Native Agent 安全护盾、自研 <strong>RiffDiffView</strong>、多仓库 Git、8 引擎数据库、API 调试与纯 Rust SSH/MCP 收拢进克制、迅捷的桌面体验。
+          把 Native Agent 安全护盾、自研双模式 <strong>RiffDiffView</strong>、多仓库 Git、<strong>Navicat 级 8 引擎数据库套件</strong>、Tree-sitter 多框架 API 调试与纯 Rust SSH/SFTP 联动运维，收拢进克制、迅捷的企业级桌面体验。
         </p>
 
         <div class="hero-actions">
@@ -188,22 +232,22 @@ const stages = [
         </div>
       </div>
 
-      <ul class="metrics-strip scroll-reveal" role="list">
+      <ul class="metrics-strip" role="list">
         <li class="metric-card">
           <strong>7 Crates</strong>
           <span>完全解耦的 Safe Rust 核心（0 unsafe）</span>
         </li>
         <li class="metric-card">
-          <strong>18.09 MiB</strong>
-          <span>ThinLTO 优化后的 NSIS 安装包体积</span>
+          <strong>8 Engines</strong>
+          <span>PG / MySQL / SQLite / MSSQL / CH / Redis / Mongo</span>
         </li>
         <li class="metric-card">
-          <strong>141 Formats</strong>
-          <span>零侵入 HKCU 右键打开与文件夹菜单</span>
+          <strong>18.1 MiB</strong>
+          <span>ThinLTO 优化安装包 · 141 种格式右键关联</span>
         </li>
         <li class="metric-card">
-          <strong>Auto-Update</strong>
-          <span>双源清单 + 流式 SHA-256 校验升级</span>
+          <strong>Zero-Trust</strong>
+          <span>显式 CSP · 方言级 SQL 护栏 · Fail-Closed MCP</span>
         </li>
       </ul>
 
@@ -237,7 +281,7 @@ const stages = [
 
       <ul class="bento-grid" role="list" id="bento-grid">
         {crates.map((item) => (
-          <li class={`bento-card scroll-reveal ${item.wide ? 'is-wide' : ''}`}>
+          <li class={`bento-card scroll-reveal ${'spanClass' in item && item.spanClass ? item.spanClass : item.wide ? 'is-wide' : ''}`}>
             <span class="crate-tag">{item.name}</span>
             <h3>{item.title}</h3>
             <p>{item.desc}</p>
@@ -250,13 +294,35 @@ const stages = [
     </div>
   </section>
 
+  <section id="security" class="section">
+    <div class="container">
+      <div class="section-head scroll-reveal">
+        <span class="eyebrow">Enterprise Security · 零信任本地安全基线</span>
+        <h2>不仅快与轻，更按企业级安全边界纵深加固</h2>
+        <p>
+          每一层都默认 Fail-Closed：从浏览器 WebView CSP、数据库方言词法护栏，到本地 MCP 会话校验与 Agent 网络防线，均有自动化单元测试覆盖。
+        </p>
+      </div>
+
+      <ul class="security-grid" role="list">
+        {securityPillars.map((pillar) => (
+          <li class="security-card scroll-reveal">
+            <span class="crate-tag">{pillar.tag}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section id="screenshots" class="section">
     <div class="container">
       <div class="section-head is-centered scroll-reveal">
         <span class="eyebrow">Live Workbench · 高清实机画廊</span>
         <h2>克制精确的视觉秩序，点击任意画面放大检视</h2>
         <p>
-          内置玄曜石墨、暖纸编辑、精密白瓷、战术终端 4 套原生主题（可直接点右上角色点实时体验切换）。
+          内置玄曜石墨、暖纸编辑、精密白瓷、战术终端 4 套原生主题（可直接点右上角色点实时体验切换）；以下 6 张均为最新 v0.2.x 企业级桌面端实机截图。
         </p>
       </div>
 
@@ -429,7 +495,7 @@ const stages = [
             <div>
               <div class="roadmap-head">
                 <h3>{item.title}</h3>
-                <span class="status-done">已上线</span>
+                <span class="status-done">{'badge' in item && item.badge ? item.badge : '已上线'}</span>
               </div>
               <p style="color: var(--text-secondary); font-size: 0.94rem;">{item.desc}</p>
             </div>
@@ -544,11 +610,12 @@ const stages = [
       syncWave();
     }
 
-    // 2. Multi-Card Pointer Spotlight Glow (rAF throttled)
+    // 2. Multi-Card Pointer Spotlight Glow (rAF throttled, batched reads before writes)
     const bentoGrid = document.getElementById('bento-grid');
     if (bentoGrid && matchMedia('(hover: hover)').matches) {
       let pendingEvt = null;
       let spotRaf = 0;
+      const cards = Array.from(bentoGrid.querySelectorAll('.bento-card'));
       bentoGrid.addEventListener('pointermove', (e) => {
         pendingEvt = e;
         if (spotRaf) return;
@@ -556,32 +623,47 @@ const stages = [
           spotRaf = 0;
           const ev = pendingEvt;
           if (!ev) return;
-          bentoGrid.querySelectorAll('.bento-card').forEach((card) => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mx', `${ev.clientX - rect.left}px`);
-            card.style.setProperty('--my', `${ev.clientY - rect.top}px`);
+          const rects = cards.map((card) => card.getBoundingClientRect());
+          cards.forEach((card, i) => {
+            card.style.setProperty('--mx', `${ev.clientX - rects[i].left}px`);
+            card.style.setProperty('--my', `${ev.clientY - rects[i].top}px`);
           });
         });
       });
     }
 
-    // 3. Tactile 6-Icon Brand Dock (Proximity Magnification + Live Navbar Sync)
+    // 3. Tactile 6-Icon Brand Dock (rAF batched proximity magnification + Live Navbar Sync)
     const dock = document.getElementById('icon-dock');
-    const navIcon = document.getElementById('nav-brand-icon');
-    const dockCaption = document.getElementById('dock-caption');
     if (dock) {
       const items = Array.from(dock.querySelectorAll('.dock-item'));
+      let dockCenters = [];
+      const measureDock = () => {
+        dockCenters = items.map((btn) => {
+          const r = btn.getBoundingClientRect();
+          return r.left + r.width / 2;
+        });
+      };
       if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        let dockRaf = 0;
+        let lastClientX = 0;
+        dock.addEventListener('pointerenter', measureDock);
+        window.addEventListener('resize', measureDock, { passive: true });
         dock.addEventListener('pointermove', (e) => {
-          items.forEach((btn) => {
-            const r = btn.getBoundingClientRect();
-            const cx = r.left + r.width / 2;
-            const dist = Math.abs(e.clientX - cx);
-            const scale = Math.max(1, 1.32 - dist / 240);
-            btn.style.transform = `scale(${scale.toFixed(3)}) translateY(${((1 - scale) * 16).toFixed(1)}px)`;
+          if (document.documentElement.getAttribute('data-motion') === 'paused') return;
+          lastClientX = e.clientX;
+          if (dockRaf) return;
+          dockRaf = requestAnimationFrame(() => {
+            dockRaf = 0;
+            if (dockCenters.length !== items.length) measureDock();
+            items.forEach((btn, i) => {
+              const dist = Math.abs(lastClientX - dockCenters[i]);
+              const scale = Math.max(1, 1.32 - dist / 240);
+              btn.style.transform = `scale(${scale.toFixed(3)}) translateY(${((1 - scale) * 16).toFixed(1)}px)`;
+            });
           });
         });
         dock.addEventListener('pointerleave', () => {
+          if (dockRaf) { cancelAnimationFrame(dockRaf); dockRaf = 0; }
           items.forEach((btn) => { btn.style.transform = ''; });
         });
       }
@@ -589,9 +671,7 @@ const stages = [
         btn.addEventListener('click', () => {
           const id = btn.dataset.iconId || 'blonde';
           const label = btn.dataset.iconLabel || id;
-          items.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          if (navIcon) navIcon.setAttribute('src', `/icons/${id}.png`);
-          if (dockCaption) dockCaption.textContent = `当前预览：${label}`;
+          if (window.__rwSelectIcon) window.__rwSelectIcon(id, label);
         });
       });
     }
@@ -601,6 +681,7 @@ const stages = [
     const lbImg = document.getElementById('lightbox-img');
     const lbTitle = document.getElementById('lightbox-title');
     const lbDesc = document.getElementById('lightbox-desc');
+    const lbCounter = document.getElementById('lightbox-counter');
     let lbIndex = 0;
 
     function showLightbox(idx) {
@@ -611,6 +692,7 @@ const stages = [
       lbImg.alt = shot.alt;
       lbTitle.textContent = shot.title;
       lbDesc.textContent = shot.desc;
+      if (lbCounter) lbCounter.textContent = `${lbIndex + 1} / ${screenshots.length}`;
       if (!lbDialog.open) lbDialog.showModal();
     }
 
@@ -631,8 +713,8 @@ const stages = [
     });
     window.addEventListener('keydown', (e) => {
       if (!lbDialog?.open) return;
-      if (e.key === 'ArrowLeft') showLightbox(lbIndex - 1);
-      if (e.key === 'ArrowRight') showLightbox(lbIndex + 1);
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showLightbox(lbIndex - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); showLightbox(lbIndex + 1); }
     });
 
     // 5. One-click Copy SHA-256 Micro-interaction

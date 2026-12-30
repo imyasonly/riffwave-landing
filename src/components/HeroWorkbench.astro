@@ -1,9 +1,10 @@
 ---
-// Interactive 3D-perspective Hero Workbench with 5 tabs, sliding pill indicator,
-// View Transitions panel swap, and a live interactive RiffDiffView playground.
+// Interactive 3D-perspective Hero Workbench with 7 single-row scrollable tabs,
+// sliding pill indicator, View Transitions panel swap, and 3 live interactive playgrounds
+// (RiffDiffView, DB Studio, Deploy & Ops) alongside real desktop screenshots.
 ---
 
-<div class="workbench-stage">
+<div class="workbench-stage" id="workbench">
   <div class="workbench-frame" aria-label="RiffWave 桌面工作台互动预览">
     <div class="workbench-bar">
       <div class="window-dots" aria-hidden="true">
@@ -13,7 +14,16 @@
       <div class="wb-tablist" role="tablist" aria-label="工作区模块互动预览">
         <div class="wb-tab-indicator" id="wb-indicator" aria-hidden="true"></div>
         <button type="button" class="wb-tab" role="tab" id="tab-diff" aria-selected="true" aria-controls="panel-diff">
-          RiffDiffView 互动体验
+          RiffDiffView 互动
+        </button>
+        <button type="button" class="wb-tab" role="tab" id="tab-db" aria-selected="false" aria-controls="panel-db" tabindex="-1">
+          DB Studio 互动
+        </button>
+        <button type="button" class="wb-tab" role="tab" id="tab-ops" aria-selected="false" aria-controls="panel-ops" tabindex="-1">
+          Deploy &amp; Ops 互动
+        </button>
+        <button type="button" class="wb-tab" role="tab" id="tab-api" aria-selected="false" aria-controls="panel-api" tabindex="-1">
+          API Lab
         </button>
         <button type="button" class="wb-tab" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" tabindex="-1">
           AI Studio
@@ -24,22 +34,19 @@
         <button type="button" class="wb-tab" role="tab" id="tab-git" aria-selected="false" aria-controls="panel-git" tabindex="-1">
           Git Pro
         </button>
-        <button type="button" class="wb-tab" role="tab" id="tab-ops" aria-selected="false" aria-controls="panel-ops" tabindex="-1">
-          Deploy &amp; Ops
-        </button>
       </div>
 
-      <span class="wb-badge">RiffWave v0.2.0 · 0 unsafe</span>
+      <span class="wb-badge">5 Workspaces · 0 unsafe</span>
     </div>
 
     <div class="wb-viewport">
-      <!-- Live Interactive RiffDiffView Playground -->
+      <!-- 1. Live Interactive RiffDiffView Playground (Aligned / Compact / Unified) -->
       <div class="wb-panel" role="tabpanel" id="panel-diff" aria-labelledby="tab-diff">
         <div class="diff-playground" id="diff-playground">
           <div class="diff-toolbar">
             <div class="diff-file">
-              <span>src-tauri/src/commands/updater.rs</span>
-              <span class="diff-stats" id="diff-stats">
+              <span>crates/core-db/src/guardrail.rs</span>
+              <span class="diff-stats" id="diff-stats" aria-live="polite">
                 <span class="stat-add">+7</span>
                 <span class="stat-del">-3</span>
               </span>
@@ -47,17 +54,21 @@
             <div class="diff-controls">
               <button type="button" class="diff-btn" id="diff-prev" title="上一处差异">↑ 上一块</button>
               <button type="button" class="diff-btn" id="diff-next" title="下一处差异">↓ 下一块</button>
-              <button type="button" class="diff-btn is-active" id="diff-mode-split">Split 分栏</button>
-              <button type="button" class="diff-btn" id="diff-mode-unified">Unified 统一</button>
+              <button type="button" class="diff-btn is-active" id="diff-mode-split" aria-pressed="true">Aligned 对齐</button>
+              <button type="button" class="diff-btn" id="diff-mode-compact" aria-pressed="false">Compact 紧凑</button>
+              <button type="button" class="diff-btn" id="diff-mode-unified" aria-pressed="false">Unified 统一</button>
               <button type="button" class="diff-btn" id="diff-reset">重置示例</button>
             </div>
           </div>
 
           <div class="diff-body" id="diff-body">
+            <div id="diff-empty-state" class="diff-empty-state" hidden>
+              <span>已还原全部示例差异，点击右上角「重置示例」即可恢复体验。</span>
+            </div>
             <!-- Hunk 0 -->
             <div class="diff-hunk is-focused" data-hunk="0">
               <div class="diff-hunk-head">
-                <span>@@ -41,5 +41,7 @@ pub async fn verify_installer_sha256()</span>
+                <span>@@ -84,4 +84,7 @@ pub fn inspect_sql_guardrail(sql: &amp;str, engine: DbEngine)</span>
                 <div class="diff-hunk-actions">
                   <button type="button" class="diff-btn" data-action="stage" data-hunk="0">✓ 暂存块</button>
                   <button type="button" class="diff-btn" data-action="revert" data-hunk="0">↩ 还原块</button>
@@ -65,18 +76,18 @@
               </div>
               <div class="diff-grid" data-grid>
                 <div>
-                  <div class="diff-row"><span class="diff-ln">41</span><span>let bytes = reqwest::get(url).await?;</span></div>
-                  <div class="diff-row is-del"><span class="diff-ln">42</span><span>fs::write(&amp;dest, bytes.bytes().await?)?;</span></div>
-                  <div class="diff-row is-empty"><span class="diff-ln"></span><span> </span></div>
-                  <div class="diff-row is-empty"><span class="diff-ln"></span><span> </span></div>
-                  <div class="diff-row"><span class="diff-ln">43</span><span>Ok(dest)</span></div>
+                  <div class="diff-row"><span class="diff-ln">84</span><span class="diff-sign"> </span><span>let tokens = tokenize_basic(sql);</span></div>
+                  <div class="diff-row is-del"><span class="diff-ln">85</span><span class="diff-sign">-</span><span>if is_explain(&amp;tokens) &#123; return GuardDecision::Allow; &#125;</span></div>
+                  <div class="diff-row is-empty"><span class="diff-ln"></span><span class="diff-sign"> </span><span> </span></div>
+                  <div class="diff-row is-empty"><span class="diff-ln"></span><span class="diff-sign"> </span><span> </span></div>
+                  <div class="diff-row"><span class="diff-ln">86</span><span class="diff-sign"> </span><span>classify_statement(&amp;tokens)</span></div>
                 </div>
                 <div>
-                  <div class="diff-row"><span class="diff-ln">41</span><span>let mut stream = resp.bytes_stream();</span></div>
-                  <div class="diff-row is-add"><span class="diff-ln">42</span><span>let mut hasher = Sha256::new();</span></div>
-                  <div class="diff-row is-add"><span class="diff-ln">43</span><span>while let Some(chunk) = stream.next().await &#123;</span></div>
-                  <div class="diff-row is-add"><span class="diff-ln">44</span><span>  hasher.update(&amp;chunk?); file.write_all(&amp;chunk)?;</span></div>
-                  <div class="diff-row is-add"><span class="diff-ln">45</span><span>&#125; verify_digest(&amp;hasher, expected)?;</span></div>
+                  <div class="diff-row"><span class="diff-ln">84</span><span class="diff-sign"> </span><span>let tokens = tokenize_dialect(sql, engine);</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">85</span><span class="diff-sign">+</span><span>if has_mysql_conditional_write(&amp;tokens) &#123; return GuardDecision::Block; &#125;</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">86</span><span class="diff-sign">+</span><span>if is_explain_analyze_mutation(&amp;tokens) &#123;</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">87</span><span class="diff-sign">+</span><span>  return GuardDecision::RequireConfirm("EXPLAIN ANALYZE 实际执行写语句");</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">88</span><span class="diff-sign">+</span><span>&#125; classify_statement_strict(&amp;tokens, engine)</span></div>
                 </div>
               </div>
             </div>
@@ -84,7 +95,7 @@
             <!-- Hunk 1 -->
             <div class="diff-hunk" data-hunk="1">
               <div class="diff-hunk-head">
-                <span>@@ -128,5 +131,6 @@ fn resolve_update_channel()</span>
+                <span>@@ -214,3 +217,4 @@ pub fn validate_explain_sql(sql: &amp;str, engine: DbEngine)</span>
                 <div class="diff-hunk-actions">
                   <button type="button" class="diff-btn" data-action="stage" data-hunk="1">✓ 暂存块</button>
                   <button type="button" class="diff-btn" data-action="revert" data-hunk="1">↩ 还原块</button>
@@ -92,14 +103,14 @@
               </div>
               <div class="diff-grid" data-grid>
                 <div>
-                  <div class="diff-row is-del"><span class="diff-ln">128</span><span>const API: &amp;str = "https://api.github.com/...";</span></div>
-                  <div class="diff-row is-del"><span class="diff-ln">129</span><span>check_single_source(API).await</span></div>
-                  <div class="diff-row"><span class="diff-ln">130</span><span>// No fallback or rate-limit guard</span></div>
+                  <div class="diff-row is-del"><span class="diff-ln">214</span><span class="diff-sign">-</span><span>// Assume single SELECT statement</span></div>
+                  <div class="diff-row is-del"><span class="diff-ln">215</span><span class="diff-sign">-</span><span>Ok(sql.trim().to_string())</span></div>
+                  <div class="diff-row"><span class="diff-ln">216</span><span class="diff-sign"> </span><span>&#125;</span></div>
                 </div>
                 <div>
-                  <div class="diff-row is-add"><span class="diff-ln">131</span><span>const CDN: &amp;str = "https://riffwave.top/releases/latest.json";</span></div>
-                  <div class="diff-row is-add"><span class="diff-ln">132</span><span>check_with_fallback(&amp;[CDN, GH_MANIFEST], API).await</span></div>
-                  <div class="diff-row is-add"><span class="diff-ln">133</span><span>// Respects Retry-After &amp; X-RateLimit-Reset</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">217</span><span class="diff-sign">+</span><span>ensure_single_readonly_statement(sql, engine)?;</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">218</span><span class="diff-sign">+</span><span>reject_into_outfile_or_dumpfile(sql)?;</span></div>
+                  <div class="diff-row is-add"><span class="diff-ln">219</span><span class="diff-sign">+</span><span>Ok(sql.trim().to_string())</span></div>
                 </div>
               </div>
             </div>
@@ -107,12 +118,162 @@
         </div>
       </div>
 
-      <!-- Real Product Screenshots -->
+      <!-- 2. Live Interactive DB Studio Playground (Table Designer / ER Diagram / SQL Guardrail) -->
+      <div class="wb-panel" role="tabpanel" id="panel-db" aria-labelledby="tab-db" hidden>
+        <div class="sim-playground" id="db-playground">
+          <div class="diff-toolbar">
+            <div class="diff-file">
+              <span>DB Studio · 8 Engines · DB MCP Ready</span>
+              <span class="sim-chip">实机界面 + 护栏沙箱</span>
+            </div>
+            <div class="diff-controls" role="group" aria-label="切换 DB Studio 视图">
+              <button type="button" class="diff-btn is-active" data-db-view="er-shot" aria-pressed="true">实机 ER 图</button>
+              <button type="button" class="diff-btn" data-db-view="designer-shot" aria-pressed="false">实机表设计器</button>
+              <button type="button" class="diff-btn" data-db-view="guard" aria-pressed="false">SQL 安全护栏互动</button>
+            </div>
+          </div>
+
+          <!-- Subview A: Real ER Diagram Screenshot -->
+          <div class="sim-view is-shot-view" data-db-panel="er-shot">
+            <div class="wb-shot">
+              <img src="/images/v02/db-studio.png" alt="RiffWave DB Studio 交互式 ER 图实机界面" loading="lazy" decoding="async" />
+              <div class="wb-shot-overlay">
+                <span><strong>DB Studio</strong> · 交互式 ER 图、自动层级排布、外键连线与小地图导航</span>
+                <div class="wb-shot-tags">
+                  <span>8 Engines</span>
+                  <span>SQL Dump &amp; Compare</span>
+                  <span>DB MCP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subview B: Real Table Designer Screenshot -->
+          <div class="sim-view is-shot-view" data-db-panel="designer-shot" hidden>
+            <div class="wb-shot">
+              <img src="/images/v02/db-designer.png" alt="RiffWave DB Studio 可视化表设计器实机界面" loading="lazy" decoding="async" />
+              <div class="wb-shot-overlay">
+                <span><strong>Table Designer</strong> · Navicat 级字段、主键、索引、外键与方言 DDL 实时预览</span>
+                <div class="wb-shot-tags">
+                  <span>Visual ALTER</span>
+                  <span>Index &amp; FK</span>
+                  <span>Dialect DDL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subview C: Dialect-Aware SQL Guardrail Tester -->
+          <div class="sim-view" data-db-panel="guard" hidden>
+            <div class="db-guard-layout">
+              <div class="db-guard-list" role="group" aria-label="选择 SQL 护栏检测用例">
+                <button type="button" class="guard-sample is-active" data-guard-idx="0" aria-pressed="true">
+                  <span class="guard-badge is-ok">ALLOW</span>
+                  <code>SELECT id, status FROM orders WHERE user_id = 42 LIMIT 50;</code>
+                </button>
+                <button type="button" class="guard-sample" data-guard-idx="1" aria-pressed="false">
+                  <span class="guard-badge is-warn">CONFIRM</span>
+                  <code>UPDATE orders SET status = 'archived'; /* 缺少 WHERE 条件 */</code>
+                </button>
+                <button type="button" class="guard-sample" data-guard-idx="2" aria-pressed="false">
+                  <span class="guard-badge is-block">BLOCK</span>
+                  <code>SELECT * FROM users INTO OUTFILE '/tmp/dump.csv';</code>
+                </button>
+                <button type="button" class="guard-sample" data-guard-idx="3" aria-pressed="false">
+                  <span class="guard-badge is-block">BLOCK</span>
+                  <code>EXPLAIN ANALYZE DELETE FROM orders WHERE created_at &lt; '2025-01-01';</code>
+                </button>
+              </div>
+              <div class="db-guard-result" id="db-guard-result" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Live Interactive Deploy & Ops Playground (SSH + SFTP OSC 7 Auto-Sync + Remote Editor) -->
+      <div class="wb-panel" role="tabpanel" id="panel-ops" aria-labelledby="tab-ops" hidden>
+        <div class="sim-playground" id="ops-playground">
+          <div class="diff-toolbar">
+            <div class="diff-file">
+              <span>russh · prod-gateway-01 (via bastion-ap-east)</span>
+              <span class="sim-chip">OSC 7 CWD 联动 · Zero OpenSSL</span>
+            </div>
+            <div class="diff-controls" role="group" aria-label="切换 Deploy & Ops 视图">
+              <button type="button" class="diff-btn is-active" data-ops-mode="shot" aria-pressed="true">实机发布流水线</button>
+              <button type="button" class="diff-btn" data-ops-mode="live" aria-pressed="false">SSH/SFTP 联动沙箱</button>
+            </div>
+          </div>
+
+          <div class="sim-view is-shot-view" data-ops-panel="shot">
+            <div class="wb-shot">
+              <img src="/images/v02/deploy-ops.png" alt="RiffWave Deploy & Ops 多主机跳板与发布配方实机界面" loading="lazy" decoding="async" />
+              <div class="wb-shot-overlay">
+                <span><strong>Deploy &amp; Ops</strong> · 纯 Rust SSH 跳板机链路、SFTP 联动、发布前自动存档与 Ops MCP</span>
+                <div class="wb-shot-tags">
+                  <span>Zero OpenSSL</span>
+                  <span>Jump Host &amp; Tunnel</span>
+                  <span>Hash-Chain Audit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-view" data-ops-panel="live" hidden>
+            <div class="ops-cwd-bar" role="group" aria-label="执行 SSH 快捷目录切换">
+              <span>点选终端命令体验 OSC 7 自动同步 SFTP：</span>
+              <button type="button" class="diff-btn is-active" data-ops-cwd="/srv/riffwave/deploy" aria-pressed="true">cd /srv/riffwave/deploy</button>
+              <button type="button" class="diff-btn" data-ops-cwd="/etc/nginx/conf.d" aria-pressed="false">cd /etc/nginx/conf.d</button>
+              <button type="button" class="diff-btn" data-ops-cwd="/var/log/riffwave" aria-pressed="false">cd /var/log/riffwave</button>
+            </div>
+            <div class="ops-split-layout">
+            <div class="ops-term-pane">
+              <div class="sim-pane-head">
+                <span>SSH PTY 终端</span>
+                <span id="ops-cwd-badge">CWD: /srv/riffwave/deploy</span>
+              </div>
+              <pre class="ops-term-output" id="ops-term-output" aria-live="polite"></pre>
+            </div>
+
+            <div class="ops-sftp-pane">
+              <div class="sim-pane-head">
+                <span>SFTP 目录（自动跟随终端）</span>
+                <span>点选文件直开远程编辑器</span>
+              </div>
+              <ul class="ops-file-list" id="ops-file-list" role="list"></ul>
+              <div class="ops-editor-preview">
+                <div class="sim-pane-head">
+                  <span id="ops-editor-filename">docker-compose.yml</span>
+                  <span>Monaco 远程编辑 · 支持 Hex 预览</span>
+                </div>
+                <pre id="ops-editor-content"></pre>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Real API Lab Screenshot (Dec 24) -->
+      <div class="wb-panel" role="tabpanel" id="panel-api" aria-labelledby="tab-api" hidden>
+        <div class="wb-shot">
+          <img src="/images/v02/api-lab.png" alt="RiffWave API Lab 多框架路由扫描与接口调试界面" loading="lazy" decoding="async" />
+          <div class="wb-shot-overlay">
+            <span><strong>API Lab</strong> · Tree-sitter 多框架路由增量发现、模型检视与 <code>.riffwave/api/*.toml</code> 版本化</span>
+            <div class="wb-shot-tags">
+              <span>FastAPI / Spring / Gin / Express</span>
+              <span>Batch Checks</span>
+              <span>Session Bearer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Real AI Studio Screenshot -->
       <div class="wb-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" hidden>
         <div class="wb-shot">
-          <img src="/images/v02/ai-studio.png" alt="RiffWave AI Studio 界面" />
+          <img src="/images/v02/ai-studio.png" alt="RiffWave AI Studio 界面" loading="lazy" decoding="async" />
           <div class="wb-shot-overlay">
-            <span><strong>AI Studio</strong> · Native Agent + ACP 多代理切换与跨 SSE 隐私脱敏</span>
+            <span><strong>AI Studio</strong> · Native Agent + ACP 多代理网关、DNS 固定 SSRF 防护与跨 SSE 隐私脱敏</span>
             <div class="wb-shot-tags">
               <span>Shadow Checkpoint</span>
               <span>Key Circuit Breaker</span>
@@ -122,43 +283,31 @@
         </div>
       </div>
 
+      <!-- 6. Real Code & Diff Screenshot -->
       <div class="wb-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
         <div class="wb-shot">
-          <img src="/images/v02/code-diff.png" alt="RiffWave Code & Diff 界面" loading="lazy" />
+          <img src="/images/v02/code-diff.png" alt="RiffWave Code & Diff 界面" loading="lazy" decoding="async" />
           <div class="wb-shot-overlay">
-            <span><strong>Code &amp; Diff</strong> · 64KB 分块索引无 mmap 崩溃，支持 141 种格式打开</span>
+            <span><strong>Code &amp; Diff</strong> · 64KB 分块索引无 mmap 崩溃、Shiki Core 极速高亮与 Markdown/SQL/CSV/Hex 富预览</span>
             <div class="wb-shot-tags">
-              <span>Monaco + RiffDiffView</span>
+              <span>Aligned / Compact Diff</span>
               <span>IDEA Keymap</span>
-              <span>10MB+ Logs</span>
+              <span>141 Formats</span>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- 7. Real Git Pro Screenshot -->
       <div class="wb-panel" role="tabpanel" id="panel-git" aria-labelledby="tab-git" hidden>
         <div class="wb-shot">
-          <img src="/images/v02/git-pro.png" alt="RiffWave Git Pro 界面" loading="lazy" />
+          <img src="/images/v02/git-pro.png" alt="RiffWave Git Pro 界面" loading="lazy" decoding="async" />
           <div class="wb-shot-overlay">
-            <span><strong>Git Pro</strong> · 多仓库发现、分支图谱、3-Way 合并与交互式变基</span>
+            <span><strong>Git Pro</strong> · 底部一体化多仓库 Git 面板、分支图谱、3-Way 合并与交互式变基</span>
             <div class="wb-shot-tags">
               <span>Multi-Repo</span>
               <span>Worktrees</span>
               <span>Option Injection Guard</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wb-panel" role="tabpanel" id="panel-ops" aria-labelledby="tab-ops" hidden>
-        <div class="wb-shot">
-          <img src="/images/v02/deploy-ops.png" alt="RiffWave Deploy & Ops 界面" loading="lazy" />
-          <div class="wb-shot-overlay">
-            <span><strong>Deploy &amp; Ops</strong> · 纯 Rust russh SSH/SFTP 与独立 Ops MCP Server</span>
-            <div class="wb-shot-tags">
-              <span>Zero OpenSSL</span>
-              <span>Jump Host &amp; Tunnel</span>
-              <span>Hash-Chain Audit</span>
             </div>
           </div>
         </div>
@@ -175,14 +324,12 @@
 
   function positionIndicator(active: HTMLButtonElement) {
     if (!tablist || !indicator) return;
-    const parentRect = tablist.getBoundingClientRect();
-    const tabRect = active.getBoundingClientRect();
-    const x = tabRect.left - parentRect.left - 4;
-    indicator.style.inlineSize = `${tabRect.width}px`;
-    indicator.style.transform = `translateX(${x}px)`;
+    indicator.style.inlineSize = `${active.offsetWidth}px`;
+    indicator.style.blockSize = `${active.offsetHeight}px`;
+    indicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
   }
 
-  function swapTab(target: HTMLButtonElement) {
+  function swapTab(target: HTMLButtonElement, scrollIntoTablist = true) {
     const update = () => {
       tabs.forEach((tab) => {
         const selected = tab === target;
@@ -192,6 +339,9 @@
       panels.forEach((panel) => {
         panel.hidden = panel.id !== target.getAttribute('aria-controls');
       });
+      if (scrollIntoTablist) {
+        target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
       positionIndicator(target);
     };
 
@@ -203,9 +353,33 @@
     }
   }
 
+  (window as any).__rwSelectWorkbenchTab = (tabId: string) => {
+    const target = document.getElementById(tabId) as HTMLButtonElement | null;
+    if (target) {
+      swapTab(target);
+      document.getElementById('workbench')?.scrollIntoView({
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'center',
+      });
+    }
+  };
+
   tabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => swapTab(tab));
     tab.addEventListener('keydown', (e) => {
+      if (e.key === 'Home') {
+        e.preventDefault();
+        swapTab(tabs[0]);
+        tabs[0].focus();
+        return;
+      }
+      if (e.key === 'End') {
+        e.preventDefault();
+        const last = tabs[tabs.length - 1];
+        swapTab(last);
+        last.focus();
+        return;
+      }
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
       const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
@@ -222,11 +396,12 @@
     });
   }
 
-  // Interactive RiffDiffView Playground
+  // ==================== 1. Interactive RiffDiffView Playground ====================
   const diffStats = document.getElementById('diff-stats');
   const hunks = Array.from(document.querySelectorAll<HTMLElement>('.diff-hunk'));
   const grids = Array.from(document.querySelectorAll<HTMLElement>('[data-grid]'));
   const btnSplit = document.getElementById('diff-mode-split');
+  const btnCompact = document.getElementById('diff-mode-compact');
   const btnUnified = document.getElementById('diff-mode-unified');
   const state = hunks.map(() => ({ staged: false, reverted: false }));
   const counts = [
@@ -234,12 +409,21 @@
     { add: 3, del: 2 },
   ];
   let focusedIdx = 0;
+  const emptyStateEl = document.getElementById('diff-empty-state');
+
+  function visibleIndices() {
+    return state.map((s, i) => (!s.reverted ? i : -1)).filter((i) => i >= 0);
+  }
 
   function renderDiffState() {
     let add = 0;
     let del = 0;
+    const vis = visibleIndices();
+    if (vis.length > 0 && !vis.includes(focusedIdx)) {
+      focusedIdx = vis[0];
+    }
     hunks.forEach((h, i) => {
-      h.classList.toggle('is-focused', i === focusedIdx);
+      h.classList.toggle('is-focused', vis.length > 0 && i === focusedIdx);
       h.classList.toggle('is-staged', state[i].staged);
       h.hidden = state[i].reverted;
       if (!state[i].reverted && !state[i].staged) {
@@ -252,29 +436,53 @@
         stageBtn.classList.toggle('is-active', state[i].staged);
       }
     });
+    if (emptyStateEl) {
+      emptyStateEl.hidden = vis.length > 0;
+    }
     if (diffStats) {
-      diffStats.innerHTML = `<span class="stat-add">+${add}</span> <span class="stat-del">-${del}</span>`;
+      const addSpan = document.createElement('span');
+      addSpan.className = 'stat-add';
+      addSpan.textContent = `+${add}`;
+      const delSpan = document.createElement('span');
+      delSpan.className = 'stat-del';
+      delSpan.textContent = `-${del}`;
+      diffStats.replaceChildren(addSpan, document.createTextNode(' '), delSpan);
+    }
+  }
+
+  function setDiffMode(mode: 'aligned' | 'compact' | 'unified') {
+    grids.forEach((g) => {
+      g.classList.toggle('is-compact', mode === 'compact');
+      g.classList.toggle('is-unified', mode === 'unified');
+    });
+    const map: Array<[HTMLElement | null, boolean]> = [
+      [btnSplit, mode === 'aligned'],
+      [btnCompact, mode === 'compact'],
+      [btnUnified, mode === 'unified'],
+    ];
+    for (const [btn, active] of map) {
+      btn?.classList.toggle('is-active', active);
+      btn?.setAttribute('aria-pressed', String(active));
     }
   }
 
   document.getElementById('diff-prev')?.addEventListener('click', () => {
-    focusedIdx = (focusedIdx - 1 + hunks.length) % hunks.length;
+    const vis = visibleIndices();
+    if (vis.length === 0) return;
+    const pos = Math.max(0, vis.indexOf(focusedIdx));
+    focusedIdx = vis[(pos - 1 + vis.length) % vis.length];
     renderDiffState();
   });
   document.getElementById('diff-next')?.addEventListener('click', () => {
-    focusedIdx = (focusedIdx + 1) % hunks.length;
+    const vis = visibleIndices();
+    if (vis.length === 0) return;
+    const pos = Math.max(0, vis.indexOf(focusedIdx));
+    focusedIdx = vis[(pos + 1) % vis.length];
     renderDiffState();
   });
-  btnSplit?.addEventListener('click', () => {
-    grids.forEach((g) => g.classList.remove('is-unified'));
-    btnSplit.classList.add('is-active');
-    btnUnified?.classList.remove('is-active');
-  });
-  btnUnified?.addEventListener('click', () => {
-    grids.forEach((g) => g.classList.add('is-unified'));
-    btnUnified.classList.add('is-active');
-    btnSplit?.classList.remove('is-active');
-  });
+  btnSplit?.addEventListener('click', () => setDiffMode('aligned'));
+  btnCompact?.addEventListener('click', () => setDiffMode('compact'));
+  btnUnified?.addEventListener('click', () => setDiffMode('unified'));
   document.getElementById('diff-reset')?.addEventListener('click', () => {
     state.forEach((s) => {
       s.staged = false;
@@ -283,7 +491,6 @@
     focusedIdx = 0;
     renderDiffState();
   });
-
   document.getElementById('diff-body')?.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-action]');
     if (!btn) return;
@@ -293,6 +500,228 @@
     if (btn.dataset.action === 'revert') state[idx].reverted = true;
     renderDiffState();
   });
-
   renderDiffState();
+
+  // ==================== 2. Interactive DB Studio Playground ====================
+  const dbViewBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-db-view]'));
+  const dbViewPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-db-panel]'));
+  dbViewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.dbView || 'er-shot';
+      dbViewBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      dbViewPanels.forEach((p) => {
+        p.hidden = p.dataset.dbPanel !== key;
+      });
+    });
+  });
+
+  const GUARD_CASES = [
+    {
+      level: 'ALLOW · 只读查询',
+      tone: 'is-ok',
+      summary: '单语句只读 SELECT，无文件导出或写副作用，直接放行并记录查询耗时与执行计划入口。',
+      rule: 'core-db/guardrail.rs · ReadOnlySingleStatement',
+    },
+    {
+      level: 'CONFIRM · 高危全表更新',
+      tone: 'is-warn',
+      summary: '检测到无 WHERE 条件的 UPDATE 语句：桌面端弹窗强制二次确认，MCP 模式下默认拒绝执行。',
+      rule: 'core-db/guardrail.rs · UnscopedMutationGuard',
+    },
+    {
+      level: 'BLOCK · 文件落盘外泄拦截',
+      tone: 'is-block',
+      summary: '拦截 SELECT ... INTO OUTFILE / DUMPFILE，防止利用只读通道向数据库宿主机写入任意文件。',
+      rule: 'core-db/guardrail.rs · OutfileWriteGuard',
+    },
+    {
+      level: 'BLOCK · EXPLAIN ANALYZE 写操作',
+      tone: 'is-block',
+      summary: 'PostgreSQL EXPLAIN ANALYZE 会真实执行内嵌 DELETE；护栏按方言词法剥离注释后立即拦截。',
+      rule: 'core-db/guardrail.rs · ExplainAnalyzeMutationGuard',
+    },
+  ];
+  const guardBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-guard-idx]'));
+  const guardResult = document.getElementById('db-guard-result');
+  function renderGuardCase(idx: number) {
+    const item = GUARD_CASES[idx] ?? GUARD_CASES[0];
+    guardBtns.forEach((b, i) => {
+      const active = i === idx;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    if (!guardResult) return;
+    const badge = document.createElement('span');
+    badge.className = `guard-badge ${item.tone}`;
+    badge.textContent = item.level;
+    const p = document.createElement('p');
+    p.textContent = item.summary;
+    const small = document.createElement('small');
+    small.textContent = item.rule;
+    guardResult.replaceChildren(badge, p, small);
+  }
+  guardBtns.forEach((b) => {
+    b.addEventListener('click', () => renderGuardCase(Number(b.dataset.guardIdx || 0)));
+  });
+  renderGuardCase(0);
+
+  // ==================== 3. Interactive Deploy & Ops Playground ====================
+  interface OpsDirSpec {
+    term: string;
+    files: Array<{ name: string; meta: string; content: string }>;
+  }
+  const OPS_DIRS: Record<string, OpsDirSpec> = {
+    '/srv/riffwave/deploy': {
+      term: `ops@prod-gateway-01:~$ cd /srv/riffwave/deploy
+[OSC 7] synced SFTP -> /srv/riffwave/deploy
+ops@prod-gateway-01:/srv/riffwave/deploy$ docker ps --format "table {{.Names}}\\t{{.Status}}"
+NAMES               STATUS
+riffwave-api        Up 14 days (healthy)
+riffwave-worker     Up 14 days (healthy)
+postgres-primary    Up 42 days (healthy)`,
+      files: [
+        {
+          name: 'docker-compose.yml',
+          meta: '1.8 KB · rw-r--r--',
+          content: `services:
+  api:
+    image: ghcr.io/riffwave/api:v0.2.0
+    restart: unless-stopped
+    read_only: true
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]`,
+        },
+        {
+          name: 'release.recipe.toml',
+          meta: '640 B · rw-r--r--',
+          content: `name = "Zero-Downtime Rolling Deploy"
+steps = [
+  "docker compose pull api",
+  "docker compose up -d --no-deps api",
+  "curl -fsS http://127.0.0.1:8080/healthz"
+]`,
+        },
+      ],
+    },
+    '/etc/nginx/conf.d': {
+      term: `ops@prod-gateway-01:/srv/riffwave/deploy$ cd /etc/nginx/conf.d
+[OSC 7] synced SFTP -> /etc/nginx/conf.d
+ops@prod-gateway-01:/etc/nginx/conf.d$ nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful`,
+      files: [
+        {
+          name: 'riffwave.conf',
+          meta: '1.2 KB · rw-r--r--',
+          content: `server {
+  listen 443 ssl http2;
+  server_name riffwave.top;
+  add_header Strict-Transport-Security "max-age=31536000" always;
+  location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header X-Forwarded-Proto https;
+  }
+}`,
+        },
+        {
+          name: 'rate-limit.conf',
+          meta: '410 B · rw-r--r--',
+          content: `limit_req_zone $binary_remote_addr zone=api_limit:10m rate=30r/s;
+limit_conn_zone $binary_remote_addr zone=addr_conn:10m;`,
+        },
+      ],
+    },
+    '/var/log/riffwave': {
+      term: `ops@prod-gateway-01:/etc/nginx/conf.d$ cd /var/log/riffwave
+[OSC 7] synced SFTP -> /var/log/riffwave
+ops@prod-gateway-01:/var/log/riffwave$ tail -n 3 -- audit.jsonl
+{"seq":418,"tool":"sftp_read","path":"/etc/nginx/conf.d/riffwave.conf","sha256":"9a4f..."}
+{"seq":419,"tool":"docker_inspect","target":"riffwave-api","ok":true,"prev":"9a4f..."}
+{"seq":420,"tool":"tunnel_open","mode":"socks5","bound":"127.0.0.1:1080"}`,
+      files: [
+        {
+          name: 'audit.jsonl',
+          meta: '42.6 KB · hash-chained',
+          content: `{"seq":418,"actor":"ops-mcp","tool":"sftp_read","ok":true,"prev":"7d21...","hash":"9a4f..."}
+{"seq":419,"actor":"ops-mcp","tool":"docker_inspect","ok":true,"prev":"9a4f...","hash":"e3b0..."}
+{"seq":420,"actor":"desktop","tool":"tunnel_open","ok":true,"prev":"e3b0...","hash":"4c18..."}`,
+        },
+        {
+          name: 'gateway.bin',
+          meta: '256 KB · Hex 预览',
+          content: `00000000: 7f45 4c46 0201 0100 0000 0000 0000 0000  .ELF............
+00000010: 0300 3e00 0100 0000 8010 0000 0000 0000  ..>.............
+// 二进制文件自动进入只读 Hex 十六进制检视模式`,
+        },
+      ],
+    },
+  };
+
+  const opsCwdBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ops-cwd]'));
+  const opsCwdBadge = document.getElementById('ops-cwd-badge');
+  const opsTermOutput = document.getElementById('ops-term-output');
+  const opsFileList = document.getElementById('ops-file-list');
+  const opsEditorFilename = document.getElementById('ops-editor-filename');
+  const opsEditorContent = document.getElementById('ops-editor-content');
+
+  function renderOpsDir(cwd: string) {
+    const spec = OPS_DIRS[cwd] ?? OPS_DIRS['/srv/riffwave/deploy'];
+    opsCwdBtns.forEach((b) => {
+      const active = b.dataset.opsCwd === cwd;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    if (opsCwdBadge) opsCwdBadge.textContent = `CWD: ${cwd}`;
+    if (opsTermOutput) opsTermOutput.textContent = spec.term;
+    if (!opsFileList) return;
+    opsFileList.replaceChildren();
+    spec.files.forEach((file, idx) => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `ops-file-btn${idx === 0 ? ' is-active' : ''}`;
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = file.name;
+      const metaSmall = document.createElement('small');
+      metaSmall.textContent = file.meta;
+      btn.append(nameSpan, metaSmall);
+      btn.addEventListener('click', () => {
+        opsFileList.querySelectorAll('.ops-file-btn').forEach((el) => el.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        if (opsEditorFilename) opsEditorFilename.textContent = file.name;
+        if (opsEditorContent) opsEditorContent.textContent = file.content;
+      });
+      li.appendChild(btn);
+      opsFileList.appendChild(li);
+    });
+    if (spec.files[0]) {
+      if (opsEditorFilename) opsEditorFilename.textContent = spec.files[0].name;
+      if (opsEditorContent) opsEditorContent.textContent = spec.files[0].content;
+    }
+  }
+  const opsModeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ops-mode]'));
+  const opsModePanels = Array.from(document.querySelectorAll<HTMLElement>('[data-ops-panel]'));
+  opsModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.opsMode || 'shot';
+      opsModeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      opsModePanels.forEach((p) => {
+        p.hidden = p.dataset.opsPanel !== mode;
+      });
+    });
+  });
+
+  opsCwdBtns.forEach((b) => {
+    b.addEventListener('click', () => renderOpsDir(b.dataset.opsCwd || '/srv/riffwave/deploy'));
+  });
+  renderOpsDir('/srv/riffwave/deploy');
 </script>
