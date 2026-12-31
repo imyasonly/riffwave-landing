@@ -89,7 +89,7 @@ const softwareLdJson = {
         <a href="/" class="brand">
           <img id="nav-brand-icon" src="/icons/blonde.png" width="28" height="28" alt="" class="brand-icon" aria-hidden="true" />
           <span>RiffWave</span>
-          <span class="brand-pill">v0.2.0</span>
+          <span class="brand-pill">Open Source</span>
         </a>
 
         <nav class="primary-nav" aria-label="主导航">
@@ -138,7 +138,7 @@ const softwareLdJson = {
           <li><a href="#security">企业级安全基线</a></li>
           <li><a href="#bridge">统一诊断总线 · core-bridge</a></li>
           <li><a href="#screenshots">实机界面画廊</a></li>
-          <li><a href="#download">下载 v0.2.0 安装包</a></li>
+          <li><a href="#download">下载桌面端安装包</a></li>
           <li><a href="#roadmap">开源路线图</a></li>
           <li><a href="https://blog.riffwave.top">个人技术博客 ↗</a></li>
           <li><a href="https://github.com/imyasonly/riffwave" rel="noopener noreferrer">GitHub 开源仓库 ↗</a></li>
@@ -188,7 +188,7 @@ const softwareLdJson = {
       <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="命令结果"></ul>
       <div class="cmdk-foot">
         <span>↑↓ 选择 · Enter 执行</span>
-        <span>GPL-3.0-or-later · RiffWave v0.2.0</span>
+        <span>GPL-3.0-or-later · RiffWave</span>
       </div>
     </dialog>
 
@@ -453,7 +453,7 @@ const softwareLdJson = {
       };
 
       const COMMANDS: CmdItem[] = [
-        { id: 'nav-dl', label: '前往下载区 (v0.2.0 Windows)', meta: '#download', run: () => scrollToAnchor('download') },
+        { id: 'nav-dl', label: '前往下载区 (Windows)', meta: '#download', run: () => scrollToAnchor('download') },
         { id: 'demo-diff', label: '互动体验：RiffDiffView 对齐/紧凑/统一 Diff', meta: 'Playground', run: () => (window as any).__rwSelectWorkbenchTab?.('tab-diff') },
         { id: 'demo-db', label: '互动体验：DB Studio 表设计器 / ER 图 / SQL 护栏', meta: 'Playground', run: () => (window as any).__rwSelectWorkbenchTab?.('tab-db') },
         { id: 'demo-ops', label: '互动体验：Deploy & Ops SSH/SFTP 目录联动', meta: 'Playground', run: () => (window as any).__rwSelectWorkbenchTab?.('tab-ops') },
