@@ -33,17 +33,17 @@ const softwareLdJson = {
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-rw-theme="obsidian">
+<html lang="zh-CN" data-rw-theme="paper">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#07080b" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f5f4ee" />
     <script is:inline>
       try {
         const savedTheme = localStorage.getItem('rw-site-theme');
         const allowed = ['obsidian', 'paper', 'porcelain', 'terminal'];
-        const chosen = allowed.includes(savedTheme) ? savedTheme : 'obsidian';
+        const chosen = allowed.includes(savedTheme) ? savedTheme : 'paper';
         document.documentElement.setAttribute('data-rw-theme', chosen);
         const isLight = chosen === 'paper' || chosen === 'porcelain';
         const schemeMeta = document.querySelector('meta[name="color-scheme"]');
@@ -55,7 +55,7 @@ const softwareLdJson = {
           terminal: '#070a08',
         };
         const tcMeta = document.querySelector('meta[name="theme-color"]');
-        if (tcMeta) tcMeta.content = themeColorMap[chosen] || '#07080b';
+        if (tcMeta) tcMeta.content = themeColorMap[chosen] || '#f5f4ee';
         if (localStorage.getItem('rw-site-motion') === 'paused') {
           document.documentElement.setAttribute('data-motion', 'paused');
         }
@@ -111,8 +111,8 @@ const softwareLdJson = {
           </button>
 
           <div class="theme-dots" role="group" aria-label="切换页面主题">
-            <button type="button" class="theme-dot" data-set-theme="obsidian" title="玄曜石墨 (Obsidian)" aria-label="玄曜石墨主题" aria-pressed="true"></button>
-            <button type="button" class="theme-dot" data-set-theme="paper" title="暖纸编辑 (Paper)" aria-label="暖纸编辑主题" aria-pressed="false"></button>
+            <button type="button" class="theme-dot" data-set-theme="paper" title="暖纸编辑 (Paper)" aria-label="暖纸编辑主题" aria-pressed="true"></button>
+            <button type="button" class="theme-dot" data-set-theme="obsidian" title="玄曜石墨 (Obsidian)" aria-label="玄曜石墨主题" aria-pressed="false"></button>
             <button type="button" class="theme-dot" data-set-theme="porcelain" title="精密白瓷 (Porcelain)" aria-label="精密白瓷主题" aria-pressed="false"></button>
             <button type="button" class="theme-dot" data-set-theme="terminal" title="战术终端 (Terminal)" aria-label="战术终端主题" aria-pressed="false"></button>
           </div>
@@ -318,9 +318,9 @@ const softwareLdJson = {
       }
 
       (window as any).__rwSetTheme = setSiteTheme;
-      syncThemeDots(document.documentElement.getAttribute('data-rw-theme') || 'obsidian');
+      syncThemeDots(document.documentElement.getAttribute('data-rw-theme') || 'paper');
       themeDots.forEach((btn) => {
-        btn.addEventListener('click', () => setSiteTheme(btn.dataset.setTheme || 'obsidian'));
+        btn.addEventListener('click', () => setSiteTheme(btn.dataset.setTheme || 'paper'));
       });
 
       // Brand icon switcher helper (shared between Dock and Command Palette)
